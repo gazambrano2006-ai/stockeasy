@@ -2,7 +2,7 @@
 
 ## 1. Descripción general
 
-StockEasy es una aplicación móvil Android para gestionar el inventario de pequeños negocios. Reúne en el dispositivo los datos de los productos, sus existencias y el historial de movimientos. Esta especificación parte de la [propuesta](../docs/propuesta.md) y define requisitos y escenarios BDD para guiar el desarrollo y las pruebas.
+StockEasy es una aplicación Flutter Web para gestionar el inventario de pequeños negocios en Google Chrome. Guarda los productos, sus existencias y el historial de movimientos en SQLite mediante Drift con WebAssembly y almacenamiento local del navegador. Esta especificación parte de la [propuesta](../docs/propuesta.md) y define requisitos y escenarios BDD para guiar el desarrollo y las pruebas.
 
 ## 2. Objetivo y usuarios
 
@@ -10,9 +10,9 @@ El objetivo es que los negocios puedan consultar cuántas unidades tienen, regis
 
 ## 3. Alcance del MVP
 
-El MVP incluye la gestión y consulta de productos, la búsqueda y el filtrado del inventario, las entradas y salidas, el historial, las alertas de stock bajo y el cálculo del valor total. Los datos se conservan en el dispositivo y las funciones están disponibles sin conexión.
+El MVP incluye la gestión y consulta de productos, la búsqueda y el filtrado del inventario, las entradas y salidas, el historial, las alertas de stock bajo y el cálculo del valor total. Las funciones operan sin internet cuando Chrome tiene disponible la aplicación y sus recursos desde un servidor estático local.
 
-Quedan fuera del alcance la autenticación, los pagos, la facturación, la sincronización en la nube, los servicios externos, la eliminación permanente y la reactivación de productos.
+Quedan fuera del alcance el backend, la autenticación, los pagos, la facturación, la sincronización en la nube, los servicios externos de datos, la eliminación permanente y la reactivación de productos.
 
 ## 4. Requisitos funcionales
 
@@ -34,12 +34,18 @@ Quedan fuera del alcance la autenticación, los pagos, la facturación, la sincr
 
 | ID | Requisito y forma de verificarlo |
 | --- | --- |
-| RNF-01 | **Funcionamiento sin conexión.** Ejecutar los criterios de RF-01 a RF-11 en un dispositivo Android en modo avión, con Wi-Fi desactivado. Las operaciones y consultas deben funcionar sin conexión. |
-| RNF-02 | **Persistencia local.** Guardar los productos, sus existencias, su estado y los movimientos en SQLite. Cerrar y reabrir la aplicación después de registrar y editar productos, registrar movimientos y archivar un producto con stock cero. Comprobar que los datos guardados y el historial se conservan. |
+| RNF-01 | **Funcionamiento sin internet.** Desconectar el equipo de internet y mantener disponible el servidor estático local. Abrir StockEasy en Chrome y ejecutar los criterios de RF-01 a RF-11. Comprobar en el panel de red que la carga y las operaciones usan los recursos locales, incluidos los de SQLite y, si corresponde, los del renderizador y las fuentes. |
+| RNF-02 | **Persistencia local.** Guardar los productos, sus existencias, su estado y los movimientos en SQLite mediante Drift con WebAssembly. Después de confirmar altas, ediciones, movimientos y un archivo con stock cero, cerrar Chrome y volver a abrir la aplicación en el mismo perfil normal y origen fijo. Comprobar que los datos y el historial se conservan. En un perfil de prueba, borrar los datos del sitio y verificar que los registros anteriores dejan de estar disponibles. |
 | RNF-03 | **Facilidad de uso.** Desde el inventario, se puede iniciar el registro de un producto, una entrada y una salida mediante controles con etiquetas visibles. Al intentar una salida que supera las existencias, el mensaje indica que el stock es insuficiente. |
-| RNF-04 | **Accesibilidad.** Con el lector de pantalla de Android, comprobar que los campos de producto y los controles para guardar y registrar movimientos anuncian su función. Comprobar que la alerta de stock bajo se puede leer como texto. |
-| RNF-05 | **Seguridad de los datos locales.** Guardar la base de datos en el almacenamiento privado de la aplicación. Verificar su ubicación y comprobar que otra aplicación sin privilegios especiales no puede leerla. |
-| RNF-06 | **Mantenibilidad.** Usar Flutter y Dart con arquitectura MVVM. En la revisión de código, comprobar que la interfaz, la lógica de presentación y el acceso a datos se distinguen, y que las pantallas no consultan SQLite directamente. |
+| RNF-04 | **Accesibilidad.** En Chrome, recorrer con teclado los campos de producto y los controles para guardar y registrar movimientos. Con un lector de pantalla de escritorio y la semántica web activa, comprobar que esos controles anuncian su función y que la alerta de stock bajo se puede leer como texto. |
+| RNF-05 | **Seguridad de los datos locales.** Usar el almacenamiento aislado por origen y perfil de Chrome. Con datos ficticios, servir la aplicación en otro puerto y comprobar que el inventario del primer origen no aparece allí. Verificar en el panel de red de Chrome que las operaciones no envían datos de inventario a servicios externos. |
+| RNF-06 | **Mantenibilidad.** Usar Flutter Web y Dart con arquitectura MVVM. En la revisión de código, comprobar que la interfaz, la lógica de presentación y el acceso a datos se distinguen, y que las pantallas acceden a los datos mediante el ViewModel y el repositorio. |
+
+La persistencia se comprueba con el mismo navegador, perfil y origen web, definido por esquema, host y puerto. Cambiar de origen o perfil hace que Chrome use otro almacenamiento. Borrar los datos del sitio puede eliminar la base, y las cuotas y políticas del navegador condicionan su conservación.
+
+La persistencia se verifica recuperando los registros tras reabrir Chrome. La disponibilidad sin internet se verifica al cargar y usar la interfaz desde el servidor estático local. Abrir la aplicación con ese servidor apagado requeriría una estrategia adicional de caché, que no se da por hecha en el MVP.
+
+Referencias para estas verificaciones en las guías oficiales de [Drift para web](https://drift.simonbinder.eu/platforms/web/), [Flutter Web](https://docs.flutter.dev/platform-integration/web/faq) y [accesibilidad web de Flutter](https://docs.flutter.dev/ui/accessibility/web-accessibility).
 
 ## 6. Reglas de negocio
 
@@ -195,7 +201,7 @@ Quedan fuera del alcance la autenticación, los pagos, la facturación, la sincr
 - **Entonces** quedan tres unidades, se activa la alerta de stock bajo y el valor total es de USD 6,00.
 - **Cuando** intento retirar otras cuatro unidades.
 - **Entonces** se rechaza la salida, quedan tres unidades y el historial sigue mostrando solo la entrada de diez y la salida de siete.
-- **Cuando** cierro y vuelvo a abrir la aplicación.
+- **Cuando** cierro Chrome y vuelvo a abrir la aplicación con el mismo perfil normal y origen web.
 - **Entonces** se conservan las tres unidades y los dos movimientos válidos.
 
 ### BDD-16 — Calcular un total en centavos enteros

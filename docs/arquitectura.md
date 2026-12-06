@@ -2,15 +2,16 @@
 
 ## 1. Descripción general
 
-StockEasy será una aplicación Android que funciona sin conexión. Tendrá tres pantallas, un ViewModel por pantalla y un repositorio de inventario compartido. SQLite será la fuente de los datos guardados en el dispositivo. El diseño parte de la [propuesta](propuesta.md), la [bitácora de IA](bitacora_ia.md) y la [especificación del MVP](../spec/spec.md).
+StockEasy será una aplicación Flutter Web con Google Chrome como navegador principal. Tendrá tres pantallas, un ViewModel por pantalla y un repositorio de inventario compartido. SQLite se ejecutará en el navegador mediante Drift y WebAssembly. Los datos permanecerán en el navegador, sin backend ni servicios externos de datos. El diseño parte de la [propuesta](propuesta.md), la [bitácora de IA](bitacora_ia.md) y la [especificación del MVP](../spec/spec.md).
 
 ## 2. Decisiones tecnológicas
 
 | Decisión | Necesidad que resuelve |
 | --- | --- |
-| Flutter | Construir la interfaz Android con controles reutilizables para listas, formularios y alertas. |
+| Flutter Web | Construir la interfaz web con controles reutilizables para listas, formularios y alertas. [Guía oficial de Flutter Web](https://docs.flutter.dev/platform-integration/web/building) |
 | Dart | Escribir la lógica del inventario y coordinar las operaciones asíncronas de la interfaz y la base de datos. |
-| SQLite | Conservar productos y movimientos en el dispositivo y guardar cada movimiento junto con su cambio de stock. |
+| Google Chrome | Ejecutar la aplicación y servir como entorno principal para verificar navegación, accesibilidad, persistencia y uso sin internet. |
+| SQLite con Drift y WebAssembly | Conservar productos y movimientos en el almacenamiento local del navegador. Drift conecta Dart con SQLite compilado a WebAssembly y permite ejecutar transacciones. [Guía oficial de Drift para web](https://drift.simonbinder.eu/platforms/web/) |
 | MVVM | Separar lo que muestra la pantalla del estado de presentación, las reglas del inventario y el acceso a datos. |
 | ChangeNotifier | Avisar a la vista cuando cambia el estado de su ViewModel, por ejemplo al cargar el inventario o confirmar un guardado. [Documentación de Flutter](https://api.flutter.dev/flutter/foundation/ChangeNotifier/notifyListeners.html) |
 
@@ -20,7 +21,7 @@ StockEasy será una aplicación Android que funciona sin conexión. Tendrá tres
 - **ViewModel.** Coordinará las acciones de la pantalla, mantendrá estados de carga y error y preparará los datos para mostrarlos. Usará el repositorio y publicará cambios con `ChangeNotifier`.
 - **Model.** Representará los productos y movimientos con objetos Dart independientes de la interfaz y de SQLite. Aquí se definirán las validaciones que dependen del dato ingresado, como el costo unitario y la cantidad.
 - **Repository.** Expondrá operaciones para consultar el inventario activo y el historial, guardar o archivar productos y registrar movimientos. Convertirá filas en modelos y aplicará las reglas que dependen del estado guardado, como verificar el stock antes de una salida.
-- **Servicio SQLite.** Abrirá la base local, configurará su esquema y sus claves foráneas y ejecutará consultas y transacciones solicitadas por el repositorio.
+- **Servicio SQLite.** Abrirá la base local mediante Drift, configurará su esquema y sus claves foráneas y ejecutará consultas y transacciones solicitadas por el repositorio.
 
 La separación se adapta al tamaño del MVP. [Guía de arquitectura de Flutter](https://docs.flutter.dev/app-architecture/guide)
 
@@ -28,13 +29,16 @@ La separación se adapta al tamaño del MVP. [Guía de arquitectura de Flutter](
 
 ```mermaid
 flowchart TD
-    V["Views de Flutter"] -->|acciones| VM["ViewModels"]
-    VM -->|estado y notificaciones| V
-    VM -->|usa el contrato| R["Repositorio de inventario"]
-    VM -->|usa| M["Modelos Producto y Movimiento"]
-    R -->|crea y consulta| M
-    R -->|consulta y escritura| S["Servicio SQLite"]
-    S -->|persiste| DB[("Base SQLite local")]
+    subgraph CH["Google Chrome"]
+        V["Views de Flutter Web"] -->|acciones| VM["ViewModels con ChangeNotifier"]
+        VM -->|estado y notificaciones| V
+        VM -->|usa el contrato| R["Repositorio de inventario"]
+        VM -->|usa| M["Modelos Producto y Movimiento"]
+        R -->|crea y consulta| M
+        R -->|consulta y escritura| S["Servicio SQLite con Drift"]
+        S --> W["SQLite WebAssembly y worker de Drift"]
+        W --> DB[("Almacenamiento local por origen")]
+    end
 ```
 
 [Diagramas Mermaid en GitHub](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)
@@ -48,8 +52,10 @@ flowchart TD
 | `views/` | Pantallas en `inventario_view.dart`, `producto_form_view.dart` y `movimientos_view.dart`. |
 | `viewmodels/` | Estado y acciones en `inventario_viewmodel.dart`, `producto_form_viewmodel.dart` y `movimientos_viewmodel.dart`. |
 | `repositories/` | Contrato en `inventario_repository.dart` e implementación local en `sqlite_inventario_repository.dart`. |
-| `services/` | Apertura de la base, esquema y transacciones en `sqlite_service.dart`. |
+| `services/` | Apertura de la base mediante Drift, esquema y transacciones en `sqlite_service.dart`. |
 | `widgets/` | Componentes reutilizables como `alerta_stock.dart` e `importe_usd.dart`. |
+
+En la implementación, el directorio `web/` alojará los recursos de arranque y los archivos compatibles de Drift, `sqlite3.wasm` y `drift_worker.dart.js`. Ambos se servirán desde el mismo origen que la aplicación, con `application/wasm` como tipo de contenido del módulo WebAssembly. [Configuración de Drift para web](https://drift.simonbinder.eu/platforms/web/)
 
 ## 6. Diseño de las pantallas
 
@@ -59,11 +65,13 @@ flowchart TD
 | **Registro y edición de productos** — RF-01 y RF-02 | Usará el mismo formulario para nombre, categoría, costo unitario y stock mínimo. El alta guardará cero unidades y la edición conservará el stock y el historial. Guardar con éxito o cancelar devolverá al inventario. Un dato inválido mantendrá abierto el formulario con un mensaje que permita corregirlo. |
 | **Movimientos e historial** — RF-07 a RF-09 | Reunirá el formulario de entrada o salida y la consulta del historial. El formulario mostrará productos activos y podrá abrirse con el producto seleccionado en Inventario. El historial mostrará producto, tipo, cantidad, fecha y hora, incluyendo los movimientos de productos archivados. Se podrá abrir el historial aunque el inventario activo esté vacío y volver a Inventario desde esta misma pantalla. |
 
-Los controles tendrán etiquetas que pueda anunciar el lector de pantalla. La alerta se mostrará como texto cuando el stock de un producto activo sea menor o igual a su mínimo, incluso si ambos son cero.
+En Chrome se verificará la navegación por teclado, el foco visible y que el lector de pantalla de escritorio anuncie los controles y mensajes con la semántica web de Flutter activa. La alerta se mostrará como texto cuando el stock de un producto activo sea menor o igual a su mínimo, incluso si ambos son cero. [Accesibilidad de Flutter Web](https://docs.flutter.dev/ui/accessibility/web-accessibility)
 
 ## 7. Diseño de la base de datos
 
-La base se ubicará en el almacenamiento privado de la aplicación. Las claves foráneas se habilitarán al abrir cada conexión, antes de iniciar transacciones. Los campos obligatorios tendrán `NOT NULL` y las restricciones de valores se expresarán con `CHECK`. Las columnas enteras con restricciones incluirán una comprobación del tipo almacenado, ya que declarar `INTEGER` solo asigna afinidad a la columna. [Tipos de SQLite](https://www.sqlite.org/datatype3.html) · [Claves foráneas de SQLite](https://www.sqlite.org/foreignkeys.html)
+Drift abrirá SQLite mediante WebAssembly y elegirá un mecanismo de almacenamiento según las capacidades y la configuración de Chrome. Puede utilizar OPFS, el sistema de archivos privado del origen, o IndexedDB. Algunos modos de OPFS requieren las cabeceras COOP y COEP para el aislamiento entre orígenes. Al verificar la persistencia se registrará el modo seleccionado por Drift. Una base solo en memoria pierde su contenido al cerrar, y el modo IndexedDB sin coordinación entre pestañas se debe usar en una sola pestaña. [Modos de almacenamiento de Drift](https://drift.simonbinder.eu/platforms/web/#supported-storage-implementations)
+
+Las claves foráneas se habilitarán al abrir cada conexión, antes de iniciar transacciones. Los campos obligatorios tendrán `NOT NULL` y las restricciones de valores se expresarán con `CHECK`. Las columnas enteras con restricciones incluirán una comprobación del tipo almacenado, ya que declarar `INTEGER` solo asigna afinidad a la columna. [Tipos de SQLite](https://www.sqlite.org/datatype3.html) · [Claves foráneas de SQLite](https://www.sqlite.org/foreignkeys.html)
 
 ### Tabla `productos`
 
@@ -110,7 +118,7 @@ erDiagram
 
 Un producto puede tener cero o más movimientos. Cada movimiento pertenece a un solo producto. [Sintaxis del diagrama entidad-relación de Mermaid](https://mermaid.js.org/syntax/entityRelationshipDiagram)
 
-Al registrar o editar, se recortarán el nombre y la categoría y se rechazarán si quedan vacíos. El costo se validará como texto antes de convertirlo a centavos enteros. Se rechazarán los costos negativos o con más de dos decimales, sin redondearlos. Para valorar el inventario se sumará el costo actual en centavos por las existencias de cada producto activo. El costo y el total se mostrarán en USD con dos decimales.
+Al registrar o editar, se recortarán el nombre y la categoría y se rechazarán si quedan vacíos. El costo se validará como texto antes de convertirlo a centavos enteros. Se rechazarán los costos negativos o con más de dos decimales, sin redondearlos. Para valorar el inventario se sumará el costo actual en centavos por las existencias de cada producto activo. El costo y el total se mostrarán en USD con dos decimales. Al implementar los cálculos se comprobará que las conversiones conserven los centavos exactos, ya que los enteros de Dart compilado a JavaScript tienen menos precisión que los enteros de SQLite. [Representación numérica de Dart](https://dart.dev/resources/language/number-representation)
 
 Archivar actualizará el estado solo si el producto sigue activo y su stock guardado es cero. Los archivados quedarán fuera del inventario, la búsqueda, los filtros, las alertas, la valoración y el selector de movimientos. La consulta de historial enlazará los movimientos con los productos sin filtrar por estado. La eliminación permanente y la reactivación quedan fuera del MVP.
 
@@ -118,10 +126,22 @@ Archivar actualizará el estado solo si el producto sigue activo y su stock guar
 
 1. El ViewModel usará la validación del modelo para comprobar que la cantidad sea un entero positivo y esperará la respuesta del repositorio de forma asíncrona. Mientras se guarda, mostrará el estado de carga y deshabilitará un nuevo envío del formulario.
 2. El repositorio pedirá al servicio una transacción de escritura. Dentro de ella consultará el producto y su stock vigentes, rechazará productos archivados y comprobará las unidades disponibles en una salida. Actualizará el stock y comprobará que cambió exactamente una fila antes de insertar el movimiento con el producto, tipo, cantidad, fecha y hora dentro de esa misma transacción.
-3. Cualquier rechazo o error antes de confirmar revertirá la transacción completa. Una salida por toda la cantidad disponible dejará cero unidades. El ViewModel mostrará un mensaje según la causa, como stock insuficiente. [Transacciones de SQLite](https://www.sqlite.org/lang_transaction.html)
+3. Cualquier rechazo o error antes de confirmar revertirá la transacción completa. Una salida por toda la cantidad disponible dejará cero unidades. El ViewModel mostrará un mensaje según la causa, como stock insuficiente. [Transacciones de Drift](https://drift.simonbinder.eu/dart_api/transactions/)
 4. Tras confirmar la escritura, el ViewModel recargará el historial y notificará el nuevo estado. Al volver a Inventario, su ViewModel volverá a consultar el repositorio y actualizará las existencias, las alertas y el valor total. Si falla una recarga posterior a la confirmación, se informará que el movimiento quedó guardado y se permitirá reintentar la consulta.
 
 Tras el alta, el repositorio cambiará el stock únicamente mediante entradas y salidas válidas. El inventario también se recargará tras crear, editar o archivar un producto. Los datos se guardarán al confirmar cada operación y los ViewModels los cargarán desde SQLite al reabrir la aplicación.
+
+### Persistencia en Chrome
+
+Para recuperar la base al cerrar y reabrir Chrome, se utilizará el mismo perfil normal, el mismo nombre de base y el mismo origen web, definido por esquema, host y puerto. Cambiar de perfil, navegador u origen accede a otro espacio de almacenamiento. Borrar los datos del sitio elimina la base guardada. El modo incógnito, las cuotas y las políticas de almacenamiento del navegador pueden limitar o eliminar los datos locales. El aislamiento por origen separa sitios, pero no identifica usuarios y no protege frente a código del mismo origen o a quien tenga acceso al perfil. [Almacenamiento web en Chrome](https://web.dev/articles/storage-for-the-web)
+
+**Verificación de persistencia.** En un perfil de prueba, servir el build desde un origen fijo, registrar productos y movimientos, editar y archivar un producto, cerrar Chrome y reabrir la misma URL en el mismo perfil. Comprobar existencias, estado e historial. En una prueba separada con datos ficticios, borrar los datos del sitio y comprobar que el inventario inicia vacío.
+
+### Disponibilidad sin internet
+
+El almacenamiento de SQLite conserva los datos, mientras que el servidor estático proporciona los archivos para abrir la aplicación. Se servirá `build/web` desde un origen local fijo, con los recursos de Flutter, las fuentes necesarias, el módulo SQLite WebAssembly y el worker disponibles localmente. `flutter build web` es el comando de compilación. Para ejecutar y verificar sin internet, se compilará con `flutter build web --no-web-resources-cdn` para servir los recursos del motor desde el propio build. El WebAssembly de SQLite es independiente del modo de compilación de la aplicación Flutter. [Recursos web locales de Flutter](https://docs.flutter.dev/deployment/web#serve-assets-from-a-cdn-or-self-hosted-origin)
+
+**Verificación sin internet.** Desconectar el acceso a internet conservando el servidor estático en `localhost`. Abrir la aplicación o recargarla en Chrome y ejecutar los flujos del MVP, comprobando que los recursos arranquen sin solicitudes a orígenes externos. Esta prueba no depende de que la página ya esté cargada. Apagar el servidor local es una condición distinta. El arranque sin acceso al origen requeriría una estrategia explícita de caché de recursos. Flutter ya no genera ni registra automáticamente un service worker de caché. [Inicialización de Flutter Web](https://docs.flutter.dev/platform-integration/web/initialization)
 
 ## 9. Ejemplo de funcionamiento — BDD-15
 
@@ -130,7 +150,7 @@ Tras el alta, el repositorio cambiará el stock únicamente mediante entradas y 
 3. **Entrada de diez.** El ViewModel de Movimientos solicitará la entrada. La transacción guardará las diez unidades y el primer movimiento. Con diez unidades, Cuaderno quedará por encima de su mínimo.
 4. **Salida de siete.** La siguiente transacción guardará la salida y dejará tres unidades. Al recargar el inventario se mostrará la alerta por llegar al mínimo y el total será de 600 centavos, es decir, USD 6,00.
 5. **Intento de retirar cuatro.** El repositorio rechazará la salida por stock insuficiente. Se mantendrán las tres unidades y los dos movimientos válidos.
-6. **Reapertura.** Los ViewModels recuperarán las tres unidades y los dos movimientos desde la base local.
+6. **Reapertura.** Al cerrar Chrome y abrir la aplicación en el mismo perfil y origen web, los ViewModels recuperarán las tres unidades y los dos movimientos desde la base local.
 
 ## 10. Principios SOLID aplicados
 
