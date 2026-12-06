@@ -6,8 +6,8 @@ Documentar cómo usamos la inteligencia artificial durante el desarrollo de Stoc
 
 ## 2. Herramientas utilizadas
 
-- **ChatGPT** para comparar ideas, definir el alcance, planificar el desarrollo y recibir orientación.
-- **Codex en VS Code** para elaborar documentos. En las siguientes fases se usará como apoyo en la implementación y las pruebas.
+- **ChatGPT** para comparar ideas, definir el alcance, planificar el desarrollo, preparar el flujo de GitHub Actions y revisar resultados.
+- **Codex en VS Code** para elaborar documentos, implementar el registro de productos y escribir pruebas unitarias.
 
 ## 3. Registro de intervenciones
 
@@ -30,12 +30,29 @@ Documentar cómo usamos la inteligencia artificial durante el desarrollo de Stoc
 - **Verificaciones realizadas** — Se confirmó la rama `docs/flutter-web` y se consultaron las guías oficiales sobre compilación y recursos web de Flutter y sobre almacenamiento y requisitos de Drift. [Flutter Web](https://docs.flutter.dev/deployment/web) · [Drift en la web](https://drift.simonbinder.eu/platforms/web/)
 - **Verificaciones pendientes** — Tras implementar el MVP, comprobar en Chrome que la base usa almacenamiento persistente y conserva los datos al cerrar y reabrir el mismo perfil y origen. Verificar por separado que la aplicación puede arrancar y operar sin internet con todos los archivos servidos localmente. Comprobar con datos ficticios el efecto de borrar los datos del sitio.
 
+### 6 de diciembre de 2026 — Flutter Web y GitHub Actions
+
+- **Responsable** — Gabriel Zambrano.
+- **Encargo** — Con ayuda de ChatGPT, configurar un flujo que analice el código, ejecute las pruebas con cobertura y compile la aplicación web en cada pull request.
+- **Decisión** — Usar Flutter 3.47.2, la misma versión instalada en el equipo de desarrollo, y exigir que la verificación `Flutter Web` pase antes de integrar cambios en `main`.
+- **Comprobación manual** — Gabriel abrió la aplicación de ejemplo en Chrome en `http://localhost:7357` y ejecutó el análisis, la prueba inicial y la compilación web desde PowerShell. En esa etapa la pantalla todavía mostraba el contador de Flutter.
+- **Resultado en GitHub** — La [ejecución del PR #1](https://github.com/gazambrano2006-ai/stockeasy/actions/runs/47680825922) terminó correctamente y generó los archivos de cobertura y la compilación web. El [PR #1](https://github.com/gazambrano2006-ai/stockeasy/pull/1) incluye el [flujo de integración continua](../.github/workflows/ci.yml).
+
+### 6 de diciembre de 2026 — Registro de productos con TDD
+
+- **Responsable** — Gabriel Zambrano.
+- **Encargo** — Implementar con Codex el registro de productos según RN-01, RN-02, RN-05 y RN-06. Escribir primero las pruebas y limitar el cambio al modelo y sus pruebas unitarias.
+- **Decisiones** — Cada producto empieza activo y con cero unidades. Se recortan el nombre y la categoría, se rechazan campos vacíos y se exige un mínimo entero no negativo. El costo admite coma o punto decimal. Por ejemplo, `4,5` se guarda como 450 centavos y `0,101` se rechaza sin redondear.
+- **Proceso reportado por Codex** — Al dejar solo la firma de registro, las siete pruebas del modelo fallaron con `UnimplementedError`. Tras implementar el registro, las siete pasaron. Después de centralizar la conversión a enteros seguros, el análisis quedó limpio y pasaron las ocho pruebas locales, incluida la de la plantilla.
+- **Evidencia** — El [PR #2](https://github.com/gazambrano2006-ai/stockeasy/pull/2) contiene solo el [modelo](../lib/models/producto.dart) y las [pruebas](../test/models/producto_test.dart). En la [ejecución de GitHub Actions](https://github.com/gazambrano2006-ai/stockeasy/actions/runs/47683206534) pasaron el análisis, las pruebas y la compilación. Se generaron `cobertura` y `stockeasy-web`.
+- **Pendiente** — La ejecución adicional de las pruebas del modelo en Chrome se detuvo sin resultado. Queda por comprobar el registro desde la interfaz cuando esté implementada.
+
 ## 4. Errores detectados y correcciones
 
-Completar estos campos por cada error que se detecte.
+### Caso 1 — Búsqueda y filtro en BDD-18
 
-- **Problema encontrado**
-- **Cómo se detectó**
-- **Corrección aplicada**
-- **Evidencia de verificación**
-- **Aprendizaje obtenido**
+- **Problema encontrado** — El borrador de la IA pedía buscar «cuad» y luego filtrar por Papelería. Esperaba que el filtro mostrara Lápiz, pero omitía el paso para limpiar el texto de búsqueda.
+- **Cómo se detectó** — Al seguir los pasos del escenario, la búsqueda seguía activa. Lápiz pertenece a Papelería, pero su nombre no contiene «cuad».
+- **Corrección aplicada** — Se añadió «limpio la búsqueda» antes de filtrar por categoría.
+- **Evidencia de verificación** — La [especificación corregida](../spec/spec.md) recoge ese paso en BDD-18. La revisión fue documental. Falta ejecutarlo en la interfaz.
+- **Aprendizaje** — Al probar filtros consecutivos, hay que indicar qué criterios permanecen activos en cada paso.
