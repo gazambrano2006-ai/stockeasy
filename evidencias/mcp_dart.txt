@@ -1,0 +1,19 @@
+StockEasy | 6 de diciembre de 2026 | Linux | Dart 3.13.2
+
+Modelo original del commit 2e4b0f1
+Servidor MCP: dart and flutter tooling 1.2.2
+Herramienta: analyze_files (applyFixes: false)
+Archivo: lib/models/producto.dart
+No errors
+Código de salida 0
+
+Copia de control con stockActual de tipo int inicializado con el texto 'cero'
+Se sustituyó la ruta absoluta de la copia por <raiz-temporal>.
+Servidor MCP: dart and flutter tooling 1.2.2
+Herramienta: analyze_files (applyFixes: false)
+Archivo: lib/models/producto.dart
+# Diagnostics for root <raiz-temporal>
+
+error • lib/models/producto.dart:42:27 • A value of type 'String' can't be assigned to a variable of type 'int'.
+Try changing the type of the variable, or casting the right-hand type to 'int'. • invalid_assignment
+Código de salida 1

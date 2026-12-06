@@ -47,6 +47,13 @@ Documentar cómo usamos la inteligencia artificial durante el desarrollo de Stoc
 - **Evidencia** — El [PR #2](https://github.com/gazambrano2006-ai/stockeasy/pull/2) contiene solo el [modelo](../lib/models/producto.dart) y las [pruebas](../test/models/producto_test.dart). En la [ejecución de GitHub Actions](https://github.com/gazambrano2006-ai/stockeasy/actions/runs/47683206534) pasaron el análisis, las pruebas y la compilación. Se generaron `cobertura` y `stockeasy-web`.
 - **Pendiente** — La ejecución adicional de las pruebas del modelo en Chrome se detuvo sin resultado. Queda por comprobar el registro desde la interfaz cuando esté implementada.
 
+### 6 de diciembre de 2026 — Uso del servidor MCP de Dart
+
+- **Objetivo** — Revisar el modelo de registro de productos con una herramienta MCP que se pueda ejecutar desde la terminal.
+- **Aporte de ChatGPT** — Preparó un cliente en Dart y lo ejecutó en una copia de StockEasy en Linux. El cliente habilita solo `analyze_files` y solicita el análisis de `lib/models/producto.dart` sin aplicar cambios.
+- **Verificación** — El modelo del commit `2e4b0f1` devolvió `No errors`. En otra copia, asignar el texto `'cero'` al entero `stockActual` produjo `invalid_assignment`. Fue una prueba intencional del analizador. El modelo original se mantuvo intacto.
+- **Evidencia** — [Procedimiento y alcance](mcp.md) y [salida del servidor](../evidencias/mcp_dart.txt). Gabriel repitió la comprobación en Windows con el servidor MCP 1.2.2. La herramienta analyze_files devolvió No errors para lib/models/producto.dart.
+
 ## 4. Errores detectados y correcciones
 
 ### Caso 1 — Búsqueda y filtro en BDD-18
