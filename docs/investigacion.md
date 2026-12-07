@@ -103,7 +103,7 @@ Al volver de «Movimientos» al inventario, Playwright no podía pulsar «Regist
 ### 4.4 Límites y particularidades
 
 - **`fill()` no funciona en los campos de Flutter.** Al recibir el foco, Flutter reemplaza el `<input>` semántico por su propio editor y el texto asignado se pierde. La función `escribir()` hace clic, espera 120 ms y escribe con el teclado.
-- **Textos agrupados.** Flutter fusiona la tarjeta de un producto en un nodo `group` con `aria-label`. `getByText` no lo encuentra, por eso la función `texto()` combina `getByText` y `getByLabel`.
+- **Textos agrupados.** Flutter fusiona la tarjeta de un producto en un nodo `group` con `aria-label`. `getByText` no lo encuentra, por eso la función `texto()` combina `getByText` y `getByLabel`. `getByLabel` compara por fragmento y sin distinguir mayúsculas: en CI, «Stock bajo» coincidió con «Alertas de stock bajo». Para verificar la ausencia de un texto se usa el nombre accesible exacto del elemento.
 - **Animaciones.** Las transiciones de Material duran unos 300 ms, así que se agregan pausas breves antes de las capturas. Hacen la suite más lenta, en torno a 1,5 minutos.
 - **Sin ffmpeg de Playwright.** La grabación de video de Playwright requiere descargar su propio ffmpeg en `~/Library/Caches`. Para no instalar nada fuera del proyecto, grabamos con `Page.startScreencast` y unimos los cuadros con el ffmpeg del sistema. El video solo funciona en Chromium.
 - **Lo que no prueba.** No hay un lector de pantalla real, como NVDA o VoiceOver, ni Firefox o Safari. «Sin internet» se simula bloqueando solicitudes. No se desconectó físicamente la red y el servidor local sigue encendido, como indica la especificación.
