@@ -15,6 +15,13 @@ String formatearUsd(BigInt centavos) {
   return 'USD $grupos,$resto';
 }
 
+/// Costo en el formato que acepta el formulario, por ejemplo `4,50`.
+String formatearCosto(int centavos) {
+  final dolares = centavos ~/ 100;
+  final resto = (centavos % 100).toString().padLeft(2, '0');
+  return '$dolares,$resto';
+}
+
 /// Muestra una fecha en hora local como `dd/MM/aaaa HH:mm`.
 String formatearFechaHora(DateTime fechaHora) {
   final local = fechaHora.toLocal();

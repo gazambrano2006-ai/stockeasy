@@ -5,6 +5,7 @@ import '../utils/formato.dart';
 import '../viewmodels/inventario_viewmodel.dart';
 import '../widgets/alerta_stock.dart';
 import '../widgets/importe_usd.dart';
+import 'producto_form_view.dart';
 
 /// Pantalla inicial: inventario activo, búsqueda, filtro, alertas y total.
 class InventarioView extends StatefulWidget {
@@ -50,6 +51,19 @@ class _InventarioViewState extends State<InventarioView> {
           backgroundColor: esError ? colores.error : null,
         ),
       );
+  }
+
+  Future<void> _abrirFormulario([Producto? producto]) async {
+    final guardado = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) =>
+            ProductoFormView(viewModel: vm.crearFormulario(producto)),
+      ),
+    );
+    if (guardado != true || !mounted) return;
+    await vm.cargar();
+    if (mounted) _avisar('Producto guardado.');
   }
 
   Future<void> _archivar(Producto producto) async {
@@ -105,6 +119,8 @@ class _InventarioViewState extends State<InventarioView> {
                   _PanelAlertas(alertas: vm.alertas),
                   const SizedBox(height: 16),
                 ],
+                _Acciones(onNuevo: _abrirFormulario),
+                const SizedBox(height: 16),
                 _Filtros(vm: vm, busqueda: _busqueda),
                 const SizedBox(height: 12),
                 ..._lista(context),
@@ -146,7 +162,11 @@ class _InventarioViewState extends State<InventarioView> {
     }
     return [
       for (final p in productos) ...[
-        _TarjetaProducto(producto: p, onArchivar: () => _archivar(p)),
+        _TarjetaProducto(
+          producto: p,
+          onEditar: () => _abrirFormulario(p),
+          onArchivar: () => _archivar(p),
+        ),
         const SizedBox(height: 8),
       ],
     ];
@@ -246,6 +266,28 @@ class _PanelAlertas extends StatelessWidget {
   }
 }
 
+/// Acciones principales con etiquetas visibles (RNF-03).
+class _Acciones extends StatelessWidget {
+  const _Acciones({required this.onNuevo});
+
+  final VoidCallback onNuevo;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 12,
+      runSpacing: 8,
+      children: [
+        FilledButton.icon(
+          onPressed: onNuevo,
+          icon: const Icon(Icons.add),
+          label: const Text('Nuevo producto'),
+        ),
+      ],
+    );
+  }
+}
+
 class _Filtros extends StatelessWidget {
   const _Filtros({required this.vm, required this.busqueda});
 
@@ -312,9 +354,14 @@ class _Filtros extends StatelessWidget {
 }
 
 class _TarjetaProducto extends StatelessWidget {
-  const _TarjetaProducto({required this.producto, required this.onArchivar});
+  const _TarjetaProducto({
+    required this.producto,
+    required this.onEditar,
+    required this.onArchivar,
+  });
 
   final Producto producto;
+  final VoidCallback onEditar;
   final VoidCallback onArchivar;
 
   @override
@@ -357,6 +404,11 @@ class _TarjetaProducto extends StatelessWidget {
             Wrap(
               spacing: 4,
               children: [
+                TextButton.icon(
+                  onPressed: onEditar,
+                  icon: const Icon(Icons.edit_outlined),
+                  label: Text('Editar', semanticsLabel: 'Editar ${p.nombre}'),
+                ),
                 TextButton.icon(
                   onPressed: onArchivar,
                   icon: const Icon(Icons.archive_outlined),

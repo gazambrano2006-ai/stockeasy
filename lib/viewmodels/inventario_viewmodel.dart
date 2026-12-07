@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../models/producto.dart';
 import '../repositories/inventario_repository.dart';
+import 'producto_form_viewmodel.dart';
 
 /// Estado de la pantalla de Inventario (RF-03 a RF-06, RF-10 y RF-11).
 ///
@@ -107,6 +108,10 @@ class InventarioViewModel extends ChangeNotifier {
     notifyListeners();
     return true;
   }
+
+  /// ViewModel para registrar un producto o editar [producto].
+  ProductoFormViewModel crearFormulario([Producto? producto]) =>
+      ProductoFormViewModel(repositorio, original: producto);
 
   /// La vista llama a este método después de mostrar el mensaje o el error.
   void descartarAvisos() {

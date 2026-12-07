@@ -107,6 +107,25 @@ void main() {
     });
   });
 
+  test('validar informa todos los campos inválidos a la vez', () {
+    final errores = Producto.validar(
+      nombre: ' ',
+      categoria: '',
+      costoUnitario: '-1',
+      stockMinimo: '1,5',
+    );
+    expect(errores.keys.toSet(), CampoProducto.values.toSet());
+    expect(
+      Producto.validar(
+        nombre: 'A',
+        categoria: 'B',
+        costoUnitario: '0,10',
+        stockMinimo: '0',
+      ),
+      isEmpty,
+    );
+  });
+
   group('Alerta de stock bajo (RN-08)', () {
     Producto con({
       required int stock,

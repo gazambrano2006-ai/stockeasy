@@ -22,6 +22,12 @@ void main() {
     });
   });
 
+  test('formatearCosto prepara el valor para editarlo', () {
+    expect(formatearCosto(0), '0,00');
+    expect(formatearCosto(450), '4,50');
+    expect(formatearCosto(123456), '1234,56');
+  });
+
   test('formatearFechaHora usa la hora local con dos dígitos', () {
     final fecha = DateTime(2026, 12, 7, 9, 5);
     expect(formatearFechaHora(fecha), '07/12/2026 09:05');
