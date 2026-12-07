@@ -1,0 +1,16 @@
+$ cd e2e && E2E_CANAL=chrome npx playwright test   # macOS, Google Chrome, 2026-12-07 16:46
+Running 13 tests using 1 worker
+  ✓   2 tests/flujo.spec.mjs:18:1 › BDD-15: flujo completo de Cuaderno (7.8s)
+  ✓   3 tests/flujo.spec.mjs:57:1 › BDD-07, BDD-08 y BDD-18: búsqueda, filtro y archivo (14.3s)
+  ✓   4 tests/flujo.spec.mjs:110:1 › BDD-03 y BDD-14: editar el costo actualiza el total y conserva el stock (11.0s)
+  ✓   5 tests/requisitos_no_funcionales.spec.mjs:24:1 › RNF-02: los datos se conservan al cerrar y volver a abrir Chrome (15.7s)
+  ✓   6 tests/requisitos_no_funcionales.spec.mjs:78:1 › RNF-01: funciona sin internet con el servidor local (5.1s)
+  ✓   7 tests/requisitos_no_funcionales.spec.mjs:102:1 › RNF-01: con la página cargada sigue operando aunque se corte la red (4.4s)
+  ✓   8 tests/requisitos_no_funcionales.spec.mjs:112:1 › RNF-05: otro origen no ve el inventario y nada sale a terceros (4.5s)
+  ✓   9 tests/requisitos_no_funcionales.spec.mjs:128:1 › RNF-04: controles con nombre accesible y alerta legible como texto (5.5s)
+  ✓  10 tests/validaciones.spec.mjs:18:1 › BDD-02 y BDD-17: el formulario marca cada campo inválido (3.7s)
+  ✓  11 tests/validaciones.spec.mjs:45:1 › BDD-02: una edición con costo -1 conserva los datos (4.8s)
+  ✓  12 tests/validaciones.spec.mjs:59:1 › BDD-11: cantidades 0, -1 y 1,5 se rechazan sin cambiar el stock (6.7s)
+  ✓  13 tests/validaciones.spec.mjs:73:1 › BDD-05: no se archiva un producto con existencias (5.7s)
+  1 skipped
+  12 passed (1.5m)
