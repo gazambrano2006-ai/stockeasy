@@ -36,7 +36,10 @@ test('BDD-15: flujo completo de Cuaderno', async ({ page }) => {
   await capturar(page, '05_entrada_registrada');
   await volver(page);
   await expect(texto(page, 'Stock: 10')).toBeVisible();
-  await expect(texto(page, 'Stock bajo')).toHaveCount(0);
+  // getByLabel compara sin distinguir mayúsculas y por fragmento: «Stock bajo»
+  // también coincide con «Alertas de stock bajo». Se revisa la tarjeta exacta.
+  await expect(texto(page, 'Stock bajo: Cuaderno')).toHaveCount(0);
+  await expect(page.getByRole('group', { name: /^Cuaderno\b/ })).not.toHaveAccessibleName(/Stock bajo/);
 
   await mover(page, 'salida', 'Cuaderno', '7');
   await expect(texto(page, 'Salida de 7 registrada para Cuaderno. Stock: 3.')).toBeVisible();
@@ -49,6 +52,7 @@ test('BDD-15: flujo completo de Cuaderno', async ({ page }) => {
 
   await volver(page);
   await expect(texto(page, 'Stock: 3')).toBeVisible();
+  await expect(page.getByRole('group', { name: /^Cuaderno\b/ })).toHaveAccessibleName(/Stock bajo/);
   await expect(texto(page, 'Stock bajo: Cuaderno, 3 unidades (mínimo 3)')).toBeVisible();
   await expect(texto(page, 'USD 6,00')).toBeVisible();
   await capturar(page, '08_alerta_stock_bajo_y_total');
