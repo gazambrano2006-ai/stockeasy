@@ -57,6 +57,17 @@ void main() {
     expect(find.text('USD 12,00'), findsOneWidget);
   });
 
+  testWidgets('BDD-16: muestra costo USD 0,10 y total USD 0,30', (
+    tester,
+  ) async {
+    repo.sembrar('Etiqueta', costoCentavos: 10, stock: 3, minimo: 0);
+
+    await abrir(tester);
+
+    expect(find.textContaining('Costo unitario USD 0,10'), findsOneWidget);
+    expect(find.text('USD 0,30'), findsOneWidget);
+  });
+
   testWidgets('BDD-07: la búsqueda filtra y se puede limpiar', (tester) async {
     repo.sembrar('Cuaderno');
     repo.sembrar('Lápiz');

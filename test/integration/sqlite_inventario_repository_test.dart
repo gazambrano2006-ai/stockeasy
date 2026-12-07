@@ -290,6 +290,17 @@ void main() {
       },
     );
 
+    test('BDD-16: 3 unidades a 10 centavos valen 30 centavos', () async {
+      final etiqueta = await registrar('Etiqueta', costo: '0,10', minimo: '0');
+      await mover(etiqueta, TipoMovimiento.entrada, 3);
+
+      final activa = (await repo.productosActivos()).single;
+
+      expect(activa.costoCentavos, 10);
+      expect(activa.stockActual, 3);
+      expect(activa.valorCentavos, BigInt.from(30));
+    });
+
     test(
       'rechaza una entrada que dejaría un stock inexacto en la web',
       () async {
