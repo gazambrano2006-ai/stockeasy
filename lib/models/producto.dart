@@ -1,3 +1,10 @@
+enum CampoProducto { nombre, categoria, costo, stockMinimo }
+
+class ProductoInvalido extends FormatException {
+  const ProductoInvalido(this.campo, super.message, [super.source]);
+  final CampoProducto campo;
+}
+
 class Producto {
   static final _formatoCosto = RegExp(r'^([0-9]*)(?:[.,]([0-9]{1,2}))?$');
   static final _formatoEntero = RegExp(r'^[0-9]+$');
@@ -34,6 +41,27 @@ class Producto {
       stockMinimo: _leerStockMinimo(stockMinimo),
     );
   }
+
+  factory Producto.desdeBase({
+    required int id,
+    required String nombre,
+    required String categoria,
+    required int costoCentavos,
+    required int stockActual,
+    required int stockMinimo,
+    required bool archivado,
+  }) => throw UnimplementedError();
+
+  Producto editar({
+    required String nombre,
+    required String categoria,
+    required String costoUnitario,
+    required String stockMinimo,
+  }) => throw UnimplementedError();
+
+  int? get id => throw UnimplementedError();
+  bool get tieneStockBajo => throw UnimplementedError();
+  BigInt get valorCentavos => throw UnimplementedError();
 
   final String nombre;
   final String categoria;
