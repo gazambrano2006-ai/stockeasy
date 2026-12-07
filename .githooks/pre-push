@@ -1,0 +1,9 @@
+#!/bin/sh
+# Git proporciona una línea por cada referencia que se va a enviar.
+while read -r origen id_origen destino id_destino; do
+    if [ "$destino" = refs/heads/main ]; then
+        echo "StockEasy: envío a main bloqueado. Sube tu rama y abre un pull request." >&2
+        exit 1
+    fi
+done
+exit 0

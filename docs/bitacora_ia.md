@@ -54,6 +54,13 @@ Documentar cómo usamos la inteligencia artificial durante el desarrollo de Stoc
 - **Verificación** — El modelo del commit `2e4b0f1` devolvió `No errors`. En otra copia, asignar el texto `'cero'` al entero `stockActual` produjo `invalid_assignment`. Fue una prueba intencional del analizador. El modelo original se mantuvo intacto.
 - **Evidencia** — [Procedimiento y alcance](mcp.md) y [salida del servidor](../evidencias/mcp_dart.txt). Gabriel repitió la comprobación en Windows con el servidor MCP 1.2.2. La herramienta analyze_files devolvió No errors para lib/models/producto.dart.
 
+### 6 de diciembre de 2026 — Hooks de seguridad de Git
+
+- **Objetivo** — Probar la opción de hooks del bloque avanzado sin publicar datos ni enviar cambios a la rama principal.
+- **Aporte de ChatGPT** — Preparó un control para los archivos de entorno y otro para los envíos a `main`, junto con una prueba reproducible y un paso de CI.
+- **Decisión** — Comprobar el destino de cada envío. La rama local puede tener un nombre diferente de la rama remota.
+- **Verificación** — En Linux, ChatGPT probó los controles con dos repositorios temporales y datos ficticios. Los siete casos pasaron. La [guía](hooks.md) explica cómo repetirlos y la [evidencia](../evidencias/hooks_git.txt) muestra los resultados.
+
 ## 4. Errores detectados y correcciones
 
 ### Caso 1 — Búsqueda y filtro en BDD-18
@@ -63,3 +70,19 @@ Documentar cómo usamos la inteligencia artificial durante el desarrollo de Stoc
 - **Corrección aplicada** — Se añadió «limpio la búsqueda» antes de filtrar por categoría.
 - **Evidencia de verificación** — La [especificación corregida](../spec/spec.md) recoge ese paso en BDD-18. La revisión fue documental. Falta ejecutarlo en la interfaz.
 - **Aprendizaje** — Al probar filtros consecutivos, hay que indicar qué criterios permanecen activos en cada paso.
+
+### Caso 2 — Git rechazó el nombre de un evento de prueba
+
+- **Problema encontrado** — ChatGPT intentó ejecutar la prueba con `git hook run probar-hooks` como si se tratara de un evento estándar de Git.
+- **Cómo se detectó** — Git 2.56.1 respondió `unknown hook event` en un repositorio temporal. La prueba ni siquiera llegó a ejecutarse.
+- **Corrección aplicada** — Se dejó la prueba en un script independiente que se inicia con un alias temporal desde PowerShell. El script genera commits y envíos locales para que Git active sus eventos reales `pre-commit` y `pre-push`.
+- **Evidencia de verificación** — El [registro de ejecución](../evidencias/hooks_git.txt) incluye el mensaje original y los siete casos que pasaron tras la corrección en Linux.
+- **Aprendizaje** — Un comando que falla por un evento desconocido no demuestra que el hook haya bloqueado la acción. Por eso se comprueba el mensaje y el estado del repositorio.
+
+### Caso 3 — El parche inicial cambió los saltos de línea de los scripts
+
+- **Problema encontrado** — ChatGPT aplicó el parche con `git apply --index` en una copia de prueba con `core.autocrlf=true`. Los scripts quedaron con terminaciones CRLF y el intérprete se detuvo antes de la primera prueba.
+- **Cómo se detectó** — Tras el error `Illegal option`, el comando `git ls-files --eol` mostró `w/crlf` en los tres scripts. La prueba se hizo en Linux simulando la conversión de Git que puede presentarse en Windows.
+- **Corrección aplicada** — Se probó el parche en otra copia limpia con `git -c core.autocrlf=input apply --index`. Esta opción se limita a ese comando. El repositorio conserva la regla `eol=lf` para futuras descargas.
+- **Evidencia de verificación** — Los tres archivos pasaron a `w/lf` y se superaron las siete pruebas. El [registro](../evidencias/hooks_git.txt) muestra la comparación.
+- **Aprendizaje** — Además de verificar el código original, hay que probar cómo queda al instalarlo en otra copia del proyecto.
