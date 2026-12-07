@@ -82,6 +82,9 @@ class _ProductoFormViewState extends State<ProductoFormView> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
             child: ListView(
+              // La página mezcla tarjetas y espaciadores: no es una lista
+              // homogénea, así que no se numeran sus hijos para el lector.
+              addSemanticIndexes: false,
               padding: const EdgeInsets.all(16),
               children: [
                 _campo(_nombre, CampoProducto.nombre, 'Nombre'),

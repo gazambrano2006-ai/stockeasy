@@ -77,6 +77,9 @@ class _MovimientosViewState extends State<MovimientosView> {
               );
             }
             return ListView(
+              // La página mezcla tarjetas y espaciadores: no es una lista
+              // homogénea, así que no se numeran sus hijos para el lector.
+              addSemanticIndexes: false,
               padding: const EdgeInsets.all(16),
               children: [formulario, const SizedBox(height: 16), historial],
             );
