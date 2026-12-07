@@ -14,12 +14,15 @@ Consulta estos documentos antes de hacer cambios.
 | [docs/bitacora_ia.md](docs/bitacora_ia.md) | Intervenciones de IA, decisiones, verificaciones y errores documentados. |
 | [spec/spec.md](spec/spec.md) | Fuente principal de requisitos y reglas de negocio. Contiene los criterios de aceptación, los escenarios BDD y su trazabilidad. |
 | [docs/arquitectura.md](docs/arquitectura.md) | Responsabilidades de las capas, estructura de carpetas, pantallas, esquema SQLite y transacciones. |
+| [docs/api.md](docs/api.md) | Contrato del repositorio y esquema de datos. La aplicación no tiene API REST. |
+| [docs/investigacion.md](docs/investigacion.md) | Pruebas E2E con Playwright y particularidades de la semántica de Flutter Web. |
 
 ## 3. Reglas de arquitectura
 
 - Sigue la estructura y las responsabilidades definidas en `docs/arquitectura.md`. Mantén separadas las vistas, el estado de presentación, los modelos y el acceso a datos.
 - Las vistas muestran el estado y delegan las acciones al ViewModel. El ViewModel publica cambios mediante ChangeNotifier y accede a los datos mediante el repositorio.
 - Ejecuta las consultas SQL mediante el servicio de persistencia con Drift y SQLite WebAssembly, por solicitud del repositorio. Las vistas y los ViewModels quedan libres de SQL.
+- Mantén las etiquetas visibles y semánticas de los controles. Las pruebas E2E y los lectores de pantalla localizan los botones por nombre, por ejemplo «Registrar entrada de Cuaderno».
 - Reutiliza el código existente cuando corresponda. Prefiere soluciones sencillas y evita dependencias, capas y abstracciones innecesarias.
 
 ## 4. Reglas de negocio
@@ -49,7 +52,9 @@ Una vez inicializado el proyecto Flutter, ejecuta desde su raíz los comandos qu
 | `flutter test` | Durante TDD para verificar los casos afectados y, antes de entregar un cambio de código, para ejecutar la suite completa. |
 | `flutter test --coverage` | Cuando debas medir la cobertura de las pruebas o lo requiera CI. |
 | `flutter run -d chrome` | Para ejecutar en Chrome y comprobar los flujos afectados durante el desarrollo. |
-| `flutter build web` | Para validar la compilación web al modificar su configuración, dependencias o recursos. |
+| `flutter build web --release --no-web-resources-cdn` | Para validar la compilación web al modificar su configuración, dependencias o recursos. Sin el CDN, el motor y las fuentes quedan en `build/web`. |
+| `dart tool/resumen_cobertura.dart` | Después de `flutter test --coverage`, para ver la cobertura por archivo. |
+| `cd e2e && E2E_CANAL=chrome npx playwright test` | Tras compilar, para ejecutar las pruebas de extremo a extremo en Chrome sobre la semántica de Flutter. Ver [docs/investigacion.md](docs/investigacion.md). |
 
 Para comprobar la persistencia, sirve la compilación en un origen fijo y cierra y vuelve a abrir Chrome con el mismo perfil normal, esquema, host y puerto. Comprueba que se reabre una base persistente. Para verificar el funcionamiento sin internet, abre la compilación desde un servidor estático local y prueba los flujos con internet desconectado. Sirve todos los recursos desde ese origen, incluido el motor web. Consulta [docs/arquitectura.md](docs/arquitectura.md) para la variante de compilación con recursos locales y las limitaciones del almacenamiento.
 
