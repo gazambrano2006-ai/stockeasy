@@ -1,0 +1,16 @@
+# Mutación: se quita addSemanticIndexes: false del ListView de Inventario
+$ npx playwright test -g "RNF-04"
+Running 1 test using 1 worker
+[1/1] tests/requisitos_no_funcionales.spec.mjs:128:1 › RNF-04: controles con nombre accesible y alerta legible como texto
+  1) tests/requisitos_no_funcionales.spec.mjs:128:1 › RNF-04: controles con nombre accesible y alerta legible como texto 
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: 0
+    Received: 6
+      172 |     ).length,
+      173 |   );
+    > 174 |   expect(capasVacias).toBe(0);
+          |                       ^
+      175 |   await boton(page, 'Registrar salida de Lápiz').click();
+      176 |   await expect(campo(page, 'Cantidad')).toBeVisible();
+      177 | });
+        at /Users/marinocoboh/stockeasy/e2e/tests/requisitos_no_funcionales.spec.mjs:174:23

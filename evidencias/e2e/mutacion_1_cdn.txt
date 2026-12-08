@@ -1,0 +1,24 @@
+$ flutter build web --release        # compilación por defecto, motor desde el CDN
+$ npx playwright test -g "funciona sin internet con el servidor"
+Running 1 test using 1 worker
+[1/1] tests/requisitos_no_funcionales.spec.mjs:78:1 › RNF-01: funciona sin internet con el servidor local
+  1) tests/requisitos_no_funcionales.spec.mjs:78:1 › RNF-01: funciona sin internet con el servidor local 
+    Error: Solicitudes a orígenes externos
+    expect(received).toEqual(expected) // deep equality
+    - Expected  - 1
+    + Received  + 5
+    - Array []
+    + Array [
+    +   "https://www.gstatic.com/flutter-canvaskit/af7e796e161ae0bb1ff0758c71a7105418bd9ded/chromium/canvaskit.wasm",
+    +   "https://www.gstatic.com/flutter-canvaskit/af7e796e161ae0bb1ff0758c71a7105418bd9ded/chromium/canvaskit.js",
+    +   "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2",
+    + ]
+       96 |   } finally {
+       97 |     // Si algo falla, este mensaje muestra qué recurso se pidió a internet.
+    >  98 |     expect(externas, 'Solicitudes a orígenes externos').toEqual([]);
+          |                                                         ^
+       99 |   }
+      100 | });
+      101 |
+        at /Users/marinocoboh/stockeasy/e2e/tests/requisitos_no_funcionales.spec.mjs:98:57
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────

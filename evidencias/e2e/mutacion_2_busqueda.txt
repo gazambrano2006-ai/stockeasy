@@ -1,0 +1,31 @@
+# Mutación: búsqueda sensible a mayúsculas en InventarioViewModel.productos
+@@ -39,10 +39,10 @@ class InventarioViewModel extends ChangeNotifier {
+ 
+   /// Activos que cumplen la búsqueda y el filtro de categoría.
+   List<Producto> get productos {
+-    final texto = _busqueda.trim().toLowerCase();
++    final texto = _busqueda.trim();
+     return [
+       for (final p in _activos)
+-        if (p.nombre.toLowerCase().contains(texto) &&
++        if (p.nombre.contains(texto) &&
+             (_categoria == null || p.categoria == _categoria))
+           p,
+     ];
+$ npx playwright test -g "BDD-07"
+Running 1 test using 1 worker
+[1/1] tests/flujo.spec.mjs:57:1 › BDD-07, BDD-08 y BDD-18: búsqueda, filtro y archivo
+  1) tests/flujo.spec.mjs:57:1 › BDD-07, BDD-08 y BDD-18: búsqueda, filtro y archivo ───────────────
+    Error: expect(locator).toBeVisible() failed
+    Locator: getByRole('button', { name: 'Editar Cuaderno', exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Editar Cuaderno', exact: true }) with timeout 10000ms
+      - waiting for getByRole('button', { name: 'Editar Cuaderno', exact: true })
+      66 |     await escribir(page, 'Buscar por nombre', busqueda);
+      67 |     await pausa(page, 200);
+    > 68 |     await expect(boton(page, 'Editar Cuaderno')).toBeVisible();
+         |                                                  ^
+      69 |     await expect(boton(page, 'Editar Lápiz')).toHaveCount(0);

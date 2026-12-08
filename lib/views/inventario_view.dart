@@ -140,6 +140,9 @@ class _InventarioViewState extends State<InventarioView> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 1000),
             child: ListView(
+              // La página mezcla tarjetas y espaciadores: no es una lista
+              // homogénea, así que no se numeran sus hijos para el lector.
+              addSemanticIndexes: false,
               padding: const EdgeInsets.all(16),
               children: [
                 if (!widget.persistente) const _AvisoMemoria(),
