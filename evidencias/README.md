@@ -16,6 +16,7 @@ Capturas y salidas que no se ven desde el código. Todas usan datos ficticios. L
 | **Pruebas y cobertura** | [`pruebas_y_cobertura.png`](pruebas_y_cobertura.png), [`cobertura.md`](cobertura.md), [`trazabilidad_bdd.md`](trazabilidad_bdd.md), TDD rojo y verde en [`tdd/`](tdd) |
 | **GitHub Actions en verde** | [`ci_pr10_actions.png`](ci_pr10_actions.png) (dos jobs y tres artefactos), [`ci_pr10_checks.png`](ci_pr10_checks.png), [`ci_pr1.png`](ci_pr1.png), [`ci_pr2.png`](ci_pr2.png), [`hooks_ci.png`](hooks_ci.png) |
 | **Investigación aplicada** | [`e2e/reporte_playwright.png`](e2e/reporte_playwright.png), [`e2e/ejecucion_local.txt`](e2e/ejecucion_local.txt), mutaciones en [`e2e/`](e2e) |
+| **Verificación final contra el PDF** | [`verificacion_final.md`](verificacion_final.md) |
 | **Uso de Claude** | [`uso_claude_commit.png`](uso_claude_commit.png) (commit con coautoría «MarinoCobo and claude»), [bitácora](../docs/bitacora_ia.md) con los casos 4 a 9 |
 | **MCP y hooks** | [`mcp_dart.txt`](mcp_dart.txt), [`hooks_git.txt`](hooks_git.txt) |
 | **Dependencias** | [`revision_dependencias.md`](revision_dependencias.md) |
