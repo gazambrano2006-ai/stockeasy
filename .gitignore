@@ -46,3 +46,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Archivos de entorno locales. Solo se comparte la plantilla.
+.[eE][nN][vV]
+.[eE][nN][vV].*
+!.env.example

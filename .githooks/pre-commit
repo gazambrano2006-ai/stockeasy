@@ -1,0 +1,10 @@
+#!/bin/sh
+# Revisa el índice. Un cambio de nombre se trata como eliminación y alta.
+git diff --cached --quiet --no-renames --diff-filter=AMT -- \
+    ':(glob,icase)**/.env' ':(glob,icase)**/.env.*' ':(exclude,glob)**/.env.example'
+case $? in
+    0) exit 0 ;;
+    1) echo "StockEasy: archivo de entorno bloqueado. Comparte solo .env.example sin secretos." >&2 ;;
+    *) echo "StockEasy: no se pudo revisar el índice de Git." >&2 ;;
+esac
+exit 1

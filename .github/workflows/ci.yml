@@ -21,6 +21,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Probar hooks de seguridad en repositorios temporales
+        run: sh tool/probar_hooks.sh
+
       - name: Preparar Flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
