@@ -1,0 +1,170 @@
+$ flutter test test/integration   # fase roja: repositorio sin implementar, esquema ya creado
+00:00 +0: loading test/integration/sqlite_inventario_repository_test.dart
+00:00 +0: Productos BDD-01: guarda textos recortados, costo 0 y stock cero
+00:00 +0 -1: Productos BDD-01: guarda textos recortados, costo 0 y stock cero [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 16:48  SqliteInventarioRepository.productosActivos
+  test/integration/sqlite_inventario_repository_test.dart 77:25           main.<fn>.<fn>
+  
+00:00 +0 -1: Productos BDD-03: editar conserva existencias e historial
+00:00 +0 -2: Productos BDD-03: editar conserva existencias e historial [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 34:17          main.registrar
+  test/integration/sqlite_inventario_repository_test.dart 96:30          main.<fn>.<fn>
+  
+00:00 +0 -2: Productos actualizar no puede cambiar el stock aunque el objeto lo traiga
+00:00 +0 -3: Productos actualizar no puede cambiar el stock aunque el objeto lo traiga [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 34:17          main.registrar
+  test/integration/sqlite_inventario_repository_test.dart 124:32         main.<fn>.<fn>
+  
+00:00 +0 -3: Productos BDD-06: lista los activos con sus existencias, incluso cero
+00:00 +0 -4: Productos BDD-06: lista los activos con sus existencias, incluso cero [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 34:17          main.registrar
+  test/integration/sqlite_inventario_repository_test.dart 145:32         main.<fn>.<fn>
+  
+00:00 +0 -4: Productos guarda y devuelve literalmente un nombre con comillas y SQL
+00:00 +0 -5: Productos guarda y devuelve literalmente un nombre con comillas y SQL [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 34:17          main.registrar
+  test/integration/sqlite_inventario_repository_test.dart 162:15         main.<fn>.<fn>
+  
+00:00 +0 -5: Archivo (RF-03) BDD-04: archiva con stock cero y conserva el historial
+00:00 +0 -6: Archivo (RF-03) BDD-04: archiva con stock cero y conserva el historial [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 34:17          main.registrar
+  test/integration/sqlite_inventario_repository_test.dart 173:30         main.<fn>.<fn>
+  
+00:00 +0 -6: Archivo (RF-03) BDD-05: rechaza archivar con stock positivo
+00:00 +0 -7: Archivo (RF-03) BDD-05: rechaza archivar con stock positivo [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 34:17          main.registrar
+  test/integration/sqlite_inventario_repository_test.dart 187:30         main.<fn>.<fn>
+  
+00:00 +0 -7: Archivo (RF-03) BDD-19: rechaza entradas y salidas de un archivado
+00:00 +0 -8: Archivo (RF-03) BDD-19: rechaza entradas y salidas de un archivado [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 34:17          main.registrar
+  test/integration/sqlite_inventario_repository_test.dart 201:30         main.<fn>.<fn>
+  
+00:00 +0 -8: Archivo (RF-03) no permite editar un producto archivado
+00:00 +0 -9: Archivo (RF-03) no permite editar un producto archivado [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 34:17          main.registrar
+  test/integration/sqlite_inventario_repository_test.dart 218:30         main.<fn>.<fn>
+  
+00:00 +0 -9: Movimientos (RF-07 a RF-09) BDD-09: una entrada suma y queda en el historial
+00:00 +0 -10: Movimientos (RF-07 a RF-09) BDD-09: una entrada suma y queda en el historial [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 34:17          main.registrar
+  test/integration/sqlite_inventario_repository_test.dart 239:30         main.<fn>.<fn>
+  
+00:00 +0 -10: Movimientos (RF-07 a RF-09) BDD-10: una salida por todo el stock deja cero
+00:00 +0 -11: Movimientos (RF-07 a RF-09) BDD-10: una salida por todo el stock deja cero [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 34:17          main.registrar
+  test/integration/sqlite_inventario_repository_test.dart 252:30         main.<fn>.<fn>
+  
+00:00 +0 -11: Movimientos (RF-07 a RF-09) BDD-11: rechaza cantidades no positivas y salidas excesivas
+00:00 +0 -12: Movimientos (RF-07 a RF-09) BDD-11: rechaza cantidades no positivas y salidas excesivas [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 34:17          main.registrar
+  test/integration/sqlite_inventario_repository_test.dart 266:32         main.<fn>.<fn>
+  
+00:00 +0 -12: Movimientos (RF-07 a RF-09) rechaza una entrada que dejaría un stock inexacto en la web
+00:00 +0 -13: Movimientos (RF-07 a RF-09) rechaza una entrada que dejaría un stock inexacto en la web [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 34:17          main.registrar
+  test/integration/sqlite_inventario_repository_test.dart 292:32         main.<fn>.<fn>
+  
+00:00 +0 -13: Movimientos (RF-07 a RF-09) rechaza movimientos de un producto inexistente
+00:00 +0 -14: Movimientos (RF-07 a RF-09) rechaza movimientos de un producto inexistente [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 30:9  SqliteInventarioRepository.registrarMovimiento
+  test/integration/sqlite_inventario_repository_test.dart 305:14         main.<fn>.<fn>
+  
+00:00 +0 -14: Movimientos (RF-07 a RF-09) BDD-12: el historial muestra producto, fecha, cantidad y tipo
+00:00 +0 -15: Movimientos (RF-07 a RF-09) BDD-12: el historial muestra producto, fecha, cantidad y tipo [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 34:17          main.registrar
+  test/integration/sqlite_inventario_repository_test.dart 318:32         main.<fn>.<fn>
+  
+00:00 +0 -15: Movimientos (RF-07 a RF-09) el historial filtrado excluye otros productos
+00:00 +0 -16: Movimientos (RF-07 a RF-09) el historial filtrado excluye otros productos [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 34:17          main.registrar
+  test/integration/sqlite_inventario_repository_test.dart 341:30         main.<fn>.<fn>
+  
+00:00 +0 -16: Transacciones y restricciones un fallo al insertar el movimiento revierte el stock
+00:00 +0 -17: Transacciones y restricciones un fallo al insertar el movimiento revierte el stock [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 34:17          main.registrar
+  test/integration/sqlite_inventario_repository_test.dart 355:30         main.<fn>.<fn>
+  
+00:00 +0 -17: Transacciones y restricciones SQLite rechaza filas inválidas aunque se salte el modelo
+00:00 +0 -18: Transacciones y restricciones SQLite rechaza filas inválidas aunque se salte el modelo [E]
+  Expected: throws anything
+    Actual: <Instance of 'Future<void>'>
+     Which: emitted <null>
+  INSERT INTO productos (nombre, categoria, costo_centavos, stock_minimo) VALUES ('A', 'A', '5', 0)
+  
+  package:matcher                                                 expectLater
+  package:flutter_test/src/widget_tester.dart 507:8               expectLater
+  test/integration/sqlite_inventario_repository_test.dart 381:15  main.<fn>.<fn>
+  ===== asynchronous gap ===========================
+  dart:async                                                      _CustomZone.registerUnaryCallback
+  test/integration/sqlite_inventario_repository_test.dart 381:9   main.<fn>.<fn>
+  
+00:00 +0 -18: Transacciones y restricciones no se puede borrar un producto con movimientos
+00:00 +0 -19: Transacciones y restricciones no se puede borrar un producto con movimientos [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 34:17          main.registrar
+  test/integration/sqlite_inventario_repository_test.dart 390:30         main.<fn>.<fn>
+  
+00:00 +0 -19: RNF-02: los datos se conservan al cerrar y reabrir la base
+WARNING (drift): It looks like you've created the database class StockEasyDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new StockEasyDatabase (package:stockeasy/services/sqlite_service.dart)
+#4      main.<anonymous closure> (file://test/integration/sqlite_inventario_repository_test.dart:405:16)
+<asynchronous suspension>
+#5      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#6      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#7      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:00 +0 -20: RNF-02: los datos se conservan al cerrar y reabrir la base [E]
+  UnimplementedError
+  package:stockeasy/repositories/sqlite_inventario_repository.dart 19:7  SqliteInventarioRepository.registrarProducto
+  test/integration/sqlite_inventario_repository_test.dart 407:40         main.<fn>
+  
+00:00 +0 -20: Some tests failed.
+
+Failing tests:
+  test/integration/sqlite_inventario_repository_test.dart: Archivo (RF-03) BDD-04: archiva con stock cero y conserva el historial
+  test/integration/sqlite_inventario_repository_test.dart: Archivo (RF-03) BDD-05: rechaza archivar con stock positivo
+  test/integration/sqlite_inventario_repository_test.dart: Archivo (RF-03) BDD-19: rechaza entradas y salidas de un archivado
+  test/integration/sqlite_inventario_repository_test.dart: Archivo (RF-03) no permite editar un producto archivado
+  ... and 16 more
