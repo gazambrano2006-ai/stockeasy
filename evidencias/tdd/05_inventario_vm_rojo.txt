@@ -1,0 +1,97 @@
+$ flutter test test/viewmodels/inventario_viewmodel_test.dart   # fase roja
+Resolving dependencies...
+Downloading packages...
+  cupertino_icons 1.0.9 (2.0.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+4 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading test/viewmodels/inventario_viewmodel_test.dart
+00:00 +0: BDD-15: con el inventario vacío la lista está vacía
+00:00 +0 -1: BDD-15: con el inventario vacío la lista está vacía [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/inventario_viewmodel.dart 19:28  InventarioViewModel.cargar
+  test/viewmodels/inventario_viewmodel_test.dart 20:14          main.<fn>
+  
+00:00 +0 -1: cargar avisa a la vista al empezar y al terminar
+00:00 +0 -2: cargar avisa a la vista al empezar y al terminar [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/inventario_viewmodel.dart 19:28  InventarioViewModel.cargar
+  test/viewmodels/inventario_viewmodel_test.dart 31:22          main.<fn>
+  
+00:00 +0 -2: BDD-06: muestra las existencias de los activos, incluso cero
+00:00 +0 -3: BDD-06: muestra las existencias de los activos, incluso cero [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/inventario_viewmodel.dart 19:28  InventarioViewModel.cargar
+  test/viewmodels/inventario_viewmodel_test.dart 45:16          main.<fn>
+  
+00:00 +0 -3: BDD-07: busca por fragmento sin distinguir mayúsculas
+00:00 +0 -4: BDD-07: busca por fragmento sin distinguir mayúsculas [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/inventario_viewmodel.dart 19:28  InventarioViewModel.cargar
+  test/viewmodels/inventario_viewmodel_test.dart 57:14          main.<fn>
+  
+00:00 +0 -4: BDD-08: filtra por categoría
+00:00 +0 -5: BDD-08: filtra por categoría [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/inventario_viewmodel.dart 19:28  InventarioViewModel.cargar
+  test/viewmodels/inventario_viewmodel_test.dart 73:14          main.<fn>
+  
+00:00 +0 -5: BDD-13: alerta con stock 3, 2 y 0/0; sin alerta con 4
+00:00 +0 -6: BDD-13: alerta con stock 3, 2 y 0/0; sin alerta con 4 [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/inventario_viewmodel.dart 19:28  InventarioViewModel.cargar
+  test/viewmodels/inventario_viewmodel_test.dart 88:14          main.<fn>
+  
+00:00 +0 -6: BDD-14: el total usa el costo vigente de los activos
+00:00 +0 -7: BDD-14: el total usa el costo vigente de los activos [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/inventario_viewmodel.dart 19:28  InventarioViewModel.cargar
+  test/viewmodels/inventario_viewmodel_test.dart 96:14          main.<fn>
+  
+00:00 +0 -7: BDD-18: el archivado queda fuera de lista, búsqueda, filtro, alertas y total
+00:00 +0 -8: BDD-18: el archivado queda fuera de lista, búsqueda, filtro, alertas y total [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/inventario_viewmodel.dart 19:28  InventarioViewModel.cargar
+  test/viewmodels/inventario_viewmodel_test.dart 116:14         main.<fn>
+  
+00:00 +0 -8: el total y las alertas no dependen de la búsqueda
+00:00 +0 -9: el total y las alertas no dependen de la búsqueda [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/inventario_viewmodel.dart 19:28  InventarioViewModel.cargar
+  test/viewmodels/inventario_viewmodel_test.dart 131:14         main.<fn>
+  
+00:00 +0 -9: BDD-04: archivar con stock cero lo saca del inventario
+00:00 +0 -10: BDD-04: archivar con stock cero lo saca del inventario [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/inventario_viewmodel.dart 19:28  InventarioViewModel.cargar
+  test/viewmodels/inventario_viewmodel_test.dart 141:14         main.<fn>
+  
+00:00 +0 -10: BDD-05: archivar con stock positivo muestra el motivo
+00:00 +0 -11: BDD-05: archivar con stock positivo muestra el motivo [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/inventario_viewmodel.dart 19:28  InventarioViewModel.cargar
+  test/viewmodels/inventario_viewmodel_test.dart 153:14         main.<fn>
+  
+00:00 +0 -11: si se archiva el último de una categoría se quita el filtro
+00:00 +0 -12: si se archiva el último de una categoría se quita el filtro [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/inventario_viewmodel.dart 19:28  InventarioViewModel.cargar
+  test/viewmodels/inventario_viewmodel_test.dart 165:14         main.<fn>
+  
+00:00 +0 -12: un error de lectura se informa y se puede reintentar
+00:00 +0 -13: un error de lectura se informa y se puede reintentar [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/inventario_viewmodel.dart 19:28  InventarioViewModel.cargar
+  test/viewmodels/inventario_viewmodel_test.dart 178:14         main.<fn>
+  
+00:00 +0 -13: Some tests failed.
+
+Failing tests:
+  test/viewmodels/inventario_viewmodel_test.dart: BDD-04: archivar con stock cero lo saca del inventario
+  test/viewmodels/inventario_viewmodel_test.dart: BDD-05: archivar con stock positivo muestra el motivo
+  test/viewmodels/inventario_viewmodel_test.dart: BDD-06: muestra las existencias de los activos, incluso cero
+  test/viewmodels/inventario_viewmodel_test.dart: BDD-07: busca por fragmento sin distinguir mayúsculas
+  ... and 9 more

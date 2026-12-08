@@ -1,0 +1,2 @@
+$ flutter test test/viewmodels/inventario_viewmodel_test.dart   # fase verde
+00:00 +13: All tests passed!
