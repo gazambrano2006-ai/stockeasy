@@ -2,7 +2,7 @@
 
 ## 1. Descripción general
 
-StockEasy será una aplicación Flutter Web con Google Chrome como navegador principal. Tendrá tres pantallas, un ViewModel por pantalla y un repositorio de inventario compartido. SQLite se ejecutará en el navegador mediante Drift y WebAssembly. Los datos permanecerán en el navegador, sin backend ni servicios externos de datos. El diseño parte de la [propuesta](propuesta.md), la [bitácora de IA](bitacora_ia.md) y la [especificación del MVP](../spec/spec.md).
+StockEasy es una aplicación Flutter Web con Google Chrome como navegador principal. Tiene tres pantallas, un ViewModel por pantalla y un repositorio de inventario compartido. SQLite se ejecuta en el navegador mediante Drift y WebAssembly. Los datos permanecen en el navegador, sin backend ni servicios externos de datos. Este documento describe el diseño y, desde la sección 11, cómo quedó implementado. El diseño parte de la [propuesta](propuesta.md), la [bitácora de IA](bitacora_ia.md) y la [especificación del MVP](../spec/spec.md).
 
 ## 2. Decisiones tecnológicas
 
@@ -43,19 +43,21 @@ flowchart TD
 
 [Diagramas Mermaid en GitHub](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)
 
-## 5. Estructura de carpetas propuesta
+## 5. Estructura de carpetas
 
-| Ruta bajo `lib/` | Responsabilidad y archivos principales |
+| Ruta bajo `lib/` | Responsabilidad y archivos |
 | --- | --- |
-| `main.dart` | Punto de entrada. Creará el servicio, el repositorio y los ViewModels e iniciará la navegación en Inventario. |
-| `models/` | Datos y validaciones de dominio en `producto.dart` y `movimiento.dart`. |
-| `views/` | Pantallas en `inventario_view.dart`, `producto_form_view.dart` y `movimientos_view.dart`. |
-| `viewmodels/` | Estado y acciones en `inventario_viewmodel.dart`, `producto_form_viewmodel.dart` y `movimientos_viewmodel.dart`. |
-| `repositories/` | Contrato en `inventario_repository.dart` e implementación local en `sqlite_inventario_repository.dart`. |
-| `services/` | Apertura de la base mediante Drift, esquema y transacciones en `sqlite_service.dart`. |
-| `widgets/` | Componentes reutilizables como `alerta_stock.dart` e `importe_usd.dart`. |
+| `main.dart` | Punto de entrada. Abre la conexión, crea el servicio, el repositorio y el ViewModel de Inventario, activa la semántica web e inicia la app. |
+| `app.dart` | `StockEasyApp` (tema, localización en español y pantalla inicial) y `ErrorDeInicio`, que se muestra si la base no abre. |
+| `models/` | `producto.dart`, `movimiento.dart` y `enteros.dart` (entero seguro de la web). Sin dependencias de Flutter ni de SQLite. |
+| `views/` | `inventario_view.dart`, `producto_form_view.dart` y `movimientos_view.dart`. |
+| `viewmodels/` | `inventario_viewmodel.dart`, `producto_form_viewmodel.dart` y `movimientos_viewmodel.dart`. |
+| `repositories/` | Contrato en `inventario_repository.dart` e implementación en `sqlite_inventario_repository.dart`. |
+| `services/` | `sqlite_service.dart` (esquema, migración y claves foráneas). `conexion.dart` hace un import condicional entre `conexion_web.dart` (SQLite WebAssembly) y `conexion_no_web.dart`. `conexion_local.dart` describe el resultado. |
+| `widgets/` | `alerta_stock.dart` e `importe_usd.dart`. |
+| `utils/` | `formato.dart`: `formatearUsd`, `formatearCosto` y `formatearFechaHora`. |
 
-En la implementación, el directorio `web/` alojará los recursos de arranque y los archivos compatibles de Drift, `sqlite3.wasm` y `drift_worker.dart.js`. Ambos se servirán desde el mismo origen que la aplicación, con `application/wasm` como tipo de contenido del módulo WebAssembly. [Configuración de Drift para web](https://drift.simonbinder.eu/platforms/web/)
+El directorio `web/` aloja `sqlite3.wasm` y `drift_worker.js` del release oficial `drift-2.35.4`. Se sirven desde el mismo origen que la aplicación, con `application/wasm` como tipo de contenido del módulo. Las pruebas están en `test/` (`models`, `utils`, `viewmodels`, `views`, `integration` y `support`) y en `e2e/` (Playwright). [Configuración de Drift para web](https://drift.simonbinder.eu/platforms/web/)
 
 ## 6. Diseño de las pantallas
 
@@ -156,3 +158,39 @@ El almacenamiento de SQLite conserva los datos, mientras que el servidor estáti
 
 - **Responsabilidad única.** La vista de Movimientos mostrará el formulario y el historial. Su ViewModel coordinará la solicitud y el estado de la pantalla. El repositorio resolverá si el movimiento es válido y el servicio ejecutará la transacción. Por ejemplo, un cambio en cómo se muestra la alerta se resolverá en la interfaz sin tocar la escritura de movimientos.
 - **Inversión de dependencias.** Los ViewModels recibirán por constructor el contrato del repositorio y `main.dart` les entregará su implementación SQLite. Así se podrá comprobar el comportamiento del ViewModel con un repositorio de prueba que simule una salida rechazada. Un contrato compartido y una implementación local son suficientes para el MVP.
+
+## 11. Decisiones de implementación
+
+| Decisión | Motivo | Alternativa descartada |
+| --- | --- | --- |
+| Esquema escrito en SQL dentro de `StockEasyDatabase` (subclase de `GeneratedDatabase`) y consultas con `customSelect` y `customUpdate` y parámetros `Variable`. | Las restricciones `CHECK` con `typeof` y la regla `archivado = 0 OR stock_actual = 0` quedan visibles en un solo lugar. No hay código generado que haya que explicar ni `build_runner` en CI. | Tablas Dart con generación de código (`drift_dev`). |
+| `drift/wasm.dart` directamente, sin `drift_flutter`. | `drift_flutter` agregaba unos 20 paquetes que solo sirven en Android e iOS (`path_provider`, `jni`, `objective_c`). | `drift_flutter`. |
+| `ListenableBuilder` del SDK para escuchar al ViewModel. | `ChangeNotifier` ya es un `Listenable`. No hace falta una dependencia de inyección como `provider`. | `provider`. |
+| Cada ViewModel de pantalla se crea desde `InventarioViewModel.crearFormulario` y `crearMovimientos`, y la vista que lo recibe lo libera en `dispose`. | Las vistas nunca reciben el repositorio y siguen sin conocer la capa de datos (RNF-06). | Pasar el repositorio a las vistas. |
+| Validación de los cuatro campos con `Producto.validar` antes de guardar. | El formulario muestra todos los errores a la vez y el repositorio no recibe datos inválidos. | Mostrar solo el primer error. |
+| Total con `BigInt`. Cantidades y costos menores o iguales a 2⁵³ − 1. Entradas que superarían ese límite se rechazan con `excedeRango`. | En Flutter Web los `int` son números de JavaScript. Por encima de 2⁵³ − 1 dos valores distintos pueden quedar iguales. | Redondear en silencio. |
+| `SemanticsBinding.instance.ensureSemantics()` en `main.dart`. | El lector de pantalla y las pruebas E2E encuentran los controles por nombre (RNF-04). | Esperar a que la persona active la accesibilidad con el botón oculto de Flutter. |
+| `addSemanticIndexes: false` en los `ListView` de las tres pantallas. | Las páginas mezclan tarjetas y espaciadores. Con índices quedaban nodos semánticos vacíos que bloqueaban clics al volver de otra pantalla ([investigación](investigacion.md), sección 4.3). | Valor por defecto. |
+| Compilación con `--no-web-resources-cdn`, también en CI. | La compilación por defecto pide CanvasKit y la fuente Roboto a `gstatic.com` y no arranca sin internet. | Compilación por defecto. |
+
+## 12. Persistencia observada en Chrome
+
+Con la compilación release servida en `http://127.0.0.1:7357` sin cabeceras COOP/COEP, Drift eligió **IndexedDB (`sharedIndexedDb`)**. La aplicación muestra el modo al pie del inventario. OPFS requiere funciones del navegador que dependen de esas cabeceras, y la documentación de Drift indica que IndexedDB es persistente. Lo verificamos de forma automática:
+
+- **Reapertura:** la prueba E2E RNF-02 cierra Chrome y vuelve a abrir el mismo perfil, y se conservan las existencias, el estado de archivo y el historial. Capturas `13` a `15` en [`evidencias/capturas/`](../evidencias/capturas).
+- **Borrado de datos del sitio:** `Storage.clearDataForOrigin` deja el inventario vacío. Captura `16`.
+- **Otro origen:** el puerto 7358 no ve los datos del 7357. Captura `19`.
+- **Sin internet:** no hay solicitudes fuera de `127.0.0.1`. Capturas `17` y `18`.
+
+## 13. Pruebas por capa
+
+| Capa | Pruebas | Tipo |
+| --- | --- | --- |
+| Modelos y formato | `test/models`, `test/utils` | Unitarias |
+| Repositorio y esquema | `test/integration/sqlite_inventario_repository_test.dart` (SQLite nativo) | Integración |
+| ViewModels | `test/viewmodels` con `RepositorioEnMemoria` | Unitarias |
+| Vistas | `test/views` | Widgets |
+| Flujo BDD-15 | `test/integration/flujo_bdd15_test.dart` (vistas, ViewModels y SQLite real, con reapertura) | Integración |
+| Aplicación compilada en Chrome | `e2e/tests` (Playwright) | Extremo a extremo |
+
+La trazabilidad de cada escenario BDD con sus pruebas está en [`evidencias/trazabilidad_bdd.md`](../evidencias/trazabilidad_bdd.md).

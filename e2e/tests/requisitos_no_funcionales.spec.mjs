@@ -75,7 +75,7 @@ test('RNF-02: los datos se conservan al cerrar y volver a abrir Chrome', async (
   }
 });
 
-test('RNF-01: funciona sin internet con el servidor local', async ({ context, page }) => {
+test('RNF-01 y BDD-16: funciona sin internet con el servidor local', async ({ context, page }) => {
   // Simula la desconexión: toda solicitud fuera de 127.0.0.1 falla.
   const externas = [];
   await context.route('**/*', (ruta) => {

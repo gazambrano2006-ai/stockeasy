@@ -1,12 +1,12 @@
 {
-    "name": "stockeasy",
-    "short_name": "stockeasy",
+    "name": "StockEasy",
+    "short_name": "StockEasy",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#F4FBF8",
+    "theme_color": "#00695C",
+    "description": "Inventario local para pequeños negocios: productos, entradas, salidas, alertas y valor total.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
@@ -31,5 +31,6 @@
             "type": "image/png",
             "purpose": "maskable"
         }
-    ]
+    ],
+    "lang": "es"
 }
