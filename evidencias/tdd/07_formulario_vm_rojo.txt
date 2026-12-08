@@ -1,0 +1,74 @@
+$ flutter test test/viewmodels/producto_form_viewmodel_test.dart   # fase roja
+Resolving dependencies...
+Downloading packages...
+  cupertino_icons 1.0.9 (2.0.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+4 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading test/viewmodels/producto_form_viewmodel_test.dart
+00:00 +0: Registro (RF-01) BDD-01: guarda textos recortados con costo y mínimo cero
+00:00 +0 -1: Registro (RF-01) BDD-01: guarda textos recortados con costo y mínimo cero [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/producto_form_viewmodel.dart 21:9  ProductoFormViewModel.guardar
+  test/viewmodels/producto_form_viewmodel_test.dart 22:15         main.guardar
+  test/viewmodels/producto_form_viewmodel_test.dart 34:24         main.<fn>.<fn>
+  
+00:00 +0 -1: Registro (RF-01) BDD-02 y BDD-17: cada dato inválido se rechaza sin guardar
+00:00 +0 -2: Registro (RF-01) BDD-02 y BDD-17: cada dato inválido se rechaza sin guardar [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/producto_form_viewmodel.dart 21:9  ProductoFormViewModel.guardar
+  test/viewmodels/producto_form_viewmodel_test.dart 22:15         main.guardar
+  test/viewmodels/producto_form_viewmodel_test.dart 64:28         main.<fn>.<fn>
+  
+00:00 +0 -2: Registro (RF-01) muestra a la vez los errores de todos los campos
+00:00 +0 -3: Registro (RF-01) muestra a la vez los errores de todos los campos [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/producto_form_viewmodel.dart 21:9  ProductoFormViewModel.guardar
+  test/viewmodels/producto_form_viewmodel_test.dart 22:15         main.guardar
+  test/viewmodels/producto_form_viewmodel_test.dart 91:13         main.<fn>.<fn>
+  
+00:00 +0 -3: Registro (RF-01) al corregir y guardar se borran los errores anteriores
+00:00 +0 -4: Registro (RF-01) al corregir y guardar se borran los errores anteriores [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/producto_form_viewmodel.dart 21:9  ProductoFormViewModel.guardar
+  test/viewmodels/producto_form_viewmodel_test.dart 22:15         main.guardar
+  test/viewmodels/producto_form_viewmodel_test.dart 99:13         main.<fn>.<fn>
+  
+00:00 +0 -4: Edición (RF-02) BDD-03: guarda los cambios y conserva las existencias
+00:00 +0 -5: Edición (RF-02) BDD-03: guarda los cambios y conserva las existencias [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/producto_form_viewmodel.dart 11:25  ProductoFormViewModel.esEdicion
+  test/viewmodels/producto_form_viewmodel_test.dart 112:17         main.<fn>.<fn>
+  
+00:00 +0 -5: Edición (RF-02) BDD-02: una edición inválida conserva los datos anteriores
+00:00 +0 -6: Edición (RF-02) BDD-02: una edición inválida conserva los datos anteriores [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/producto_form_viewmodel.dart 21:9  ProductoFormViewModel.guardar
+  test/viewmodels/producto_form_viewmodel_test.dart 22:15         main.guardar
+  test/viewmodels/producto_form_viewmodel_test.dart 138:24        main.<fn>.<fn>
+  
+00:00 +0 -6: Edición (RF-02) un rechazo del repositorio se muestra como error general
+00:00 +0 -7: Edición (RF-02) un rechazo del repositorio se muestra como error general [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/producto_form_viewmodel.dart 21:9  ProductoFormViewModel.guardar
+  test/viewmodels/producto_form_viewmodel_test.dart 22:15         main.guardar
+  test/viewmodels/producto_form_viewmodel_test.dart 152:20        main.<fn>.<fn>
+  
+00:00 +0 -7: no admite un segundo envío mientras guarda
+00:00 +0 -8: no admite un segundo envío mientras guarda [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/producto_form_viewmodel.dart 21:9  ProductoFormViewModel.guardar
+  test/viewmodels/producto_form_viewmodel_test.dart 22:15         main.guardar
+  test/viewmodels/producto_form_viewmodel_test.dart 161:21        main.<fn>
+  
+00:00 +0 -8: Some tests failed.
+
+Failing tests:
+  test/viewmodels/producto_form_viewmodel_test.dart: Edición (RF-02) BDD-02: una edición inválida conserva los datos anteriores
+  test/viewmodels/producto_form_viewmodel_test.dart: Edición (RF-02) BDD-03: guarda los cambios y conserva las existencias
+  test/viewmodels/producto_form_viewmodel_test.dart: Edición (RF-02) un rechazo del repositorio se muestra como error general
+  test/viewmodels/producto_form_viewmodel_test.dart: Registro (RF-01) BDD-01: guarda textos recortados con costo y mínimo cero
+  ... and 4 more

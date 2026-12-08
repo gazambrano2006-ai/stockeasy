@@ -1,0 +1,2 @@
+$ flutter test test/viewmodels/producto_form_viewmodel_test.dart test/models test/utils   # fase verde
+00:00 +32: All tests passed!

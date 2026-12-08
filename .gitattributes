@@ -1,0 +1,2 @@
+.githooks/* text eol=lf
+tool/*.sh text eol=lf

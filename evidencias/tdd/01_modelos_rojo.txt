@@ -1,0 +1,173 @@
+$ flutter test test/models test/utils   # fase roja: firmas con UnimplementedError
+00:00 +0: loading test/models/producto_edicion_test.dart
+00:00 +0: test/models/producto_edicion_test.dart: Producto.editar (RF-02) BDD-03: recorta los textos y conserva id y existencias
+00:00 +0 -1: test/models/movimiento_test.dart: Movimiento.leerCantidad (RN-04) acepta enteros positivos y recorta espacios
+00:00 +0 -1: test/models/producto_edicion_test.dart: Producto.editar (RF-02) BDD-03: recorta los textos y conserva id y existencias [E]
+  UnimplementedError
+  package:stockeasy/models/producto.dart 53:9   new Producto.desdeBase
+  test/models/producto_edicion_test.dart 6:34   main.#guardado#initializer
+  test/models/producto_edicion_test.dart        main.editar
+  test/models/producto_edicion_test.dart 32:23  main.<fn>.<fn>
+  
+00:00 +0 -2: test/models/producto_edicion_test.dart: Producto.editar (RF-02) BDD-02: rechaza costo y mínimo inválidos sin tocar el original
+00:00 +0 -3: test/models/producto_edicion_test.dart: Producto.editar (RF-02) BDD-02: rechaza costo y mínimo inválidos sin tocar el original [E]
+  Expected: throws <Instance of 'FormatException'>
+    Actual: <Closure: () => Producto>
+     Which: threw UnimplementedError:<UnimplementedError>
+            stack package:stockeasy/models/producto.dart 53:9         new Producto.desdeBase
+                  test/models/producto_edicion_test.dart 6:34         main.#guardado#initializer
+                  test/models/producto_edicion_test.dart              main.editar
+                  test/models/producto_edicion_test.dart 50:22        main.<fn>.<fn>.<fn>
+                  package:matcher                                     expect
+                  package:flutter_test/src/widget_tester.dart 473:18  expect
+                  test/models/producto_edicion_test.dart 50:9         main.<fn>.<fn>
+                  
+            which is not an instance of 'FormatException'
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/models/producto_edicion_test.dart 50:9         main.<fn>.<fn>
+  
+00:00 +0 -3: test/models/producto_edicion_test.dart: Producto.editar (RF-02) BDD-17: rechaza nombre y categoría vacíos o con espacios
+00:00 +0 -3: test/models/movimiento_test.dart: Movimiento.leerCantidad (RN-04) acepta enteros positivos y recorta espacios [E]
+  UnimplementedError
+  package:stockeasy/models/movimiento.dart 14:44  Movimiento.leerCantidad
+  test/models/movimiento_test.dart 7:25           main.<fn>.<fn>
+  
+00:00 +0 -4: test/models/movimiento_test.dart: Movimiento.leerCantidad (RN-04) BDD-11: rechaza 0, negativos, fracciones y texto
+00:00 +0 -4: test/models/producto_edicion_test.dart: Producto.editar (RF-02) BDD-17: rechaza nombre y categoría vacíos o con espacios [E]
+  Expected: throws <Instance of 'FormatException'>
+    Actual: <Closure: () => Producto>
+     Which: threw UnimplementedError:<UnimplementedError>
+            stack package:stockeasy/models/producto.dart 53:9         new Producto.desdeBase
+                  test/models/producto_edicion_test.dart 6:34         main.#guardado#initializer
+                  test/models/producto_edicion_test.dart              main.editar
+                  test/models/producto_edicion_test.dart 61:22        main.<fn>.<fn>.<fn>
+                  package:matcher                                     expect
+                  package:flutter_test/src/widget_tester.dart 473:18  expect
+                  test/models/producto_edicion_test.dart 61:9         main.<fn>.<fn>
+                  
+            which is not an instance of 'FormatException'
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/models/producto_edicion_test.dart 61:9         main.<fn>.<fn>
+  
+00:00 +0 -5: test/models/producto_edicion_test.dart: Producto.editar (RF-02) indica qué campo es inválido para mostrarlo en el formulario
+00:00 +0 -6: test/models/producto_test.dart: recorta los extremos y registra el producto activo con stock cero
+00:00 +0 -6: test/models/movimiento_test.dart: Movimiento.leerCantidad (RN-04) BDD-11: rechaza 0, negativos, fracciones y texto [E]
+  Expected: throws <Instance of 'CantidadInvalida'>
+    Actual: <Closure: () => int>
+     Which: threw UnimplementedError:<UnimplementedError>
+            stack package:stockeasy/models/movimiento.dart 14:44      Movimiento.leerCantidad
+                  test/models/movimiento_test.dart 15:28              main.<fn>.<fn>.<fn>
+                  package:matcher                                     expect
+                  package:flutter_test/src/widget_tester.dart 473:18  expect
+                  test/models/movimiento_test.dart 14:9               main.<fn>.<fn>
+                  
+            which is not an instance of 'CantidadInvalida'
+  Cantidad ingresada: "0"
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/models/movimiento_test.dart 14:9               main.<fn>.<fn>
+  
+00:00 +0 -6: test/models/producto_edicion_test.dart: Producto.editar (RF-02) indica qué campo es inválido para mostrarlo en el formulario [E]
+  Expected: throws <Instance of 'ProductoInvalido'> with `campo`: CampoProducto:<CampoProducto.nombre>
+    Actual: <Closure: () => Producto>
+     Which: threw UnimplementedError:<UnimplementedError>
+            stack package:stockeasy/models/producto.dart 53:9         new Producto.desdeBase
+                  test/models/producto_edicion_test.dart 6:34         main.#guardado#initializer
+                  test/models/producto_edicion_test.dart              main.editar
+                  test/models/producto_edicion_test.dart 68:15        main.<fn>.<fn>.<fn>
+                  package:matcher                                     expect
+                  package:flutter_test/src/widget_tester.dart 473:18  expect
+                  test/models/producto_edicion_test.dart 67:7         main.<fn>.<fn>
+                  
+            which is not an instance of 'ProductoInvalido'
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/models/producto_edicion_test.dart 67:7         main.<fn>.<fn>
+  
+00:00 +0 -7: test/models/producto_test.dart: recorta los extremos y registra el producto activo con stock cero
+00:00 +0 -7: test/models/producto_edicion_test.dart: Alerta de stock bajo (RN-08) BDD-13: alerta con stock igual o menor al mínimo, incluso 0 y 0 [E]
+  UnimplementedError
+  package:stockeasy/models/producto.dart 53:9    new Producto.desdeBase
+  test/models/producto_edicion_test.dart 112:23  main.<fn>.con
+  test/models/producto_edicion_test.dart 124:14  main.<fn>.<fn>
+  
+00:00 +1 -7: test/models/movimiento_test.dart: Movimiento.leerCantidad (RN-04) rechaza cantidades que la web no representa con exactitud
+00:00 +1 -8: test/utils/formato_test.dart: formatearUsd (RN-09) muestra dos decimales con coma
+00:00 +1 -8: test/models/movimiento_test.dart: Movimiento.leerCantidad (RN-04) rechaza cantidades que la web no representa con exactitud [E]
+  Expected: throws <Instance of 'CantidadInvalida'>
+    Actual: <Closure: () => int>
+     Which: threw UnimplementedError:<UnimplementedError>
+            stack package:stockeasy/models/movimiento.dart 14:44      Movimiento.leerCantidad
+                  test/models/movimiento_test.dart 24:26              main.<fn>.<fn>.<fn>
+                  package:matcher                                     expect
+                  package:flutter_test/src/widget_tester.dart 473:18  expect
+                  test/models/movimiento_test.dart 23:7               main.<fn>.<fn>
+                  
+            which is not an instance of 'CantidadInvalida'
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/models/movimiento_test.dart 23:7               main.<fn>.<fn>
+  
+00:00 +1 -9: test/utils/formato_test.dart: formatearUsd (RN-09) muestra dos decimales con coma
+00:00 +2 -9: test/utils/formato_test.dart: formatearUsd (RN-09) muestra dos decimales con coma
+00:00 +2 -10: test/utils/formato_test.dart: formatearUsd (RN-09) muestra dos decimales con coma
+00:00 +2 -11: test/models/producto_test.dart: convierte costos válidos a centavos exactos
+00:00 +3 -11: test/models/producto_test.dart: rechaza costos negativos, imprecisos o con formato inválido
+00:00 +4 -11: test/models/producto_test.dart: acepta un stock mínimo entero positivo
+00:00 +4 -11: test/models/producto_edicion_test.dart: Alerta de stock bajo (RN-08) un producto archivado nunca genera alerta [E]
+  UnimplementedError
+  package:stockeasy/models/producto.dart 53:9    new Producto.desdeBase
+  test/models/producto_edicion_test.dart 112:23  main.<fn>.con
+  test/models/producto_edicion_test.dart 131:14  main.<fn>.<fn>
+  
+00:00 +5 -11: test/models/producto_edicion_test.dart: el valor de un producto multiplica centavos enteros (RN-09)
+00:00 +5 -11: test/models/movimiento_test.dart: cada tipo se guarda con el texto que admite la tabla [E]
+  UnimplementedError
+  package:stockeasy/models/movimiento.dart 5:23  TipoMovimiento.valor
+  test/models/movimiento_test.dart 31:35         main.<fn>
+  
+00:00 +5 -12: test/models/producto_test.dart: rechaza mínimos negativos, fraccionarios o sin un entero
+00:00 +6 -12: test/models/producto_test.dart: conserva el mayor entero seguro de Flutter Web sin redondear
+00:00 +7 -12: test/models/producto_edicion_test.dart: el valor de un producto multiplica centavos enteros (RN-09) [E]
+  UnimplementedError
+  package:stockeasy/models/producto.dart 53:9    new Producto.desdeBase
+  test/models/producto_edicion_test.dart 136:31  main.<fn>
+  
+00:00 +7 -12: test/utils/formato_test.dart: formatearUsd (RN-09) muestra dos decimales con coma [E]
+  UnimplementedError
+  package:stockeasy/utils/formato.dart 1:41  formatearUsd
+  test/utils/formato_test.dart 7:14          main.<fn>.<fn>
+  
+00:00 +7 -12: test/utils/formato_test.dart: formatearUsd (RN-09) agrupa los miles con punto
+00:00 +7 -13: test/utils/formato_test.dart: formatearUsd (RN-09) agrupa los miles con punto [E]
+  UnimplementedError
+  package:stockeasy/utils/formato.dart 1:41  formatearUsd
+  test/utils/formato_test.dart 15:14         main.<fn>.<fn>
+  
+00:00 +7 -13: test/utils/formato_test.dart: formatearUsd (RN-09) conserva importes mayores que el entero seguro de la web
+00:00 +7 -14: test/utils/formato_test.dart: formatearUsd (RN-09) conserva importes mayores que el entero seguro de la web [E]
+  UnimplementedError
+  package:stockeasy/utils/formato.dart 1:41  formatearUsd
+  test/utils/formato_test.dart 21:14         main.<fn>.<fn>
+  
+00:00 +7 -14: test/utils/formato_test.dart: formatearFechaHora usa la hora local con dos dígitos
+00:00 +7 -15: test/utils/formato_test.dart: formatearFechaHora usa la hora local con dos dígitos [E]
+  UnimplementedError
+  package:stockeasy/utils/formato.dart 2:50  formatearFechaHora
+  test/utils/formato_test.dart 27:12         main.<fn>
+  
+00:00 +7 -15: Some tests failed.
+
+Failing tests:
+  test/models/movimiento_test.dart: Movimiento.leerCantidad (RN-04) BDD-11: rechaza 0, negativos, fracciones y texto
+  test/models/movimiento_test.dart: Movimiento.leerCantidad (RN-04) acepta enteros positivos y recorta espacios
+  test/models/movimiento_test.dart: Movimiento.leerCantidad (RN-04) rechaza cantidades que la web no representa con exactitud
+  test/models/movimiento_test.dart: cada tipo se guarda con el texto que admite la tabla
+  ... and 11 more

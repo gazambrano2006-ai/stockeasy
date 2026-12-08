@@ -1,0 +1,11 @@
+{
+  "name": "stockeasy-e2e",
+  "private": true,
+  "description": "Pruebas de extremo a extremo de StockEasy en Chrome con Playwright",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

@@ -1,0 +1,96 @@
+$ flutter test test/viewmodels/movimientos_viewmodel_test.dart   # fase roja
+Resolving dependencies...
+Downloading packages...
+  cupertino_icons 1.0.9 (2.0.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+4 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading test/viewmodels/movimientos_viewmodel_test.dart
+00:00 +0: abre con el producto y el tipo elegidos en Inventario
+00:00 +0 -1: abre con el producto y el tipo elegidos en Inventario [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/movimientos_viewmodel.dart 27:28  MovimientosViewModel.cargar
+  test/viewmodels/movimientos_viewmodel_test.dart 20:14          main.abrir
+  test/viewmodels/movimientos_viewmodel_test.dart 27:22          main.<fn>
+  
+00:00 +0 -1: BDD-09: una entrada válida suma y aparece en el historial
+00:00 +0 -2: BDD-09: una entrada válida suma y aparece en el historial [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/movimientos_viewmodel.dart 27:28  MovimientosViewModel.cargar
+  test/viewmodels/movimientos_viewmodel_test.dart 20:14          main.abrir
+  test/viewmodels/movimientos_viewmodel_test.dart 38:22          main.<fn>
+  
+00:00 +0 -2: BDD-10: una salida por todo el stock deja cero
+00:00 +0 -3: BDD-10: una salida por todo el stock deja cero [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/movimientos_viewmodel.dart 27:28  MovimientosViewModel.cargar
+  test/viewmodels/movimientos_viewmodel_test.dart 20:14          main.abrir
+  test/viewmodels/movimientos_viewmodel_test.dart 52:22          main.<fn>
+  
+00:00 +0 -3: BDD-11: rechaza cantidades inválidas sin llamar al repositorio
+00:00 +0 -4: BDD-11: rechaza cantidades inválidas sin llamar al repositorio [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/movimientos_viewmodel.dart 27:28  MovimientosViewModel.cargar
+  test/viewmodels/movimientos_viewmodel_test.dart 20:14          main.abrir
+  test/viewmodels/movimientos_viewmodel_test.dart 67:24          main.<fn>
+  
+00:00 +0 -4: BDD-11 y RNF-03: una salida excesiva indica stock insuficiente
+00:00 +0 -5: BDD-11 y RNF-03: una salida excesiva indica stock insuficiente [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/movimientos_viewmodel.dart 27:28  MovimientosViewModel.cargar
+  test/viewmodels/movimientos_viewmodel_test.dart 20:14          main.abrir
+  test/viewmodels/movimientos_viewmodel_test.dart 86:24          main.<fn>
+  
+00:00 +0 -5: exige elegir un producto
+00:00 +0 -6: exige elegir un producto [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/movimientos_viewmodel.dart 27:28  MovimientosViewModel.cargar
+  test/viewmodels/movimientos_viewmodel_test.dart 20:14          main.abrir
+  test/viewmodels/movimientos_viewmodel_test.dart 102:22         main.<fn>
+  
+00:00 +0 -6: BDD-19: los archivados quedan fuera de las opciones
+00:00 +0 -7: BDD-19: los archivados quedan fuera de las opciones [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/movimientos_viewmodel.dart 27:28  MovimientosViewModel.cargar
+  test/viewmodels/movimientos_viewmodel_test.dart 20:14          main.abrir
+  test/viewmodels/movimientos_viewmodel_test.dart 124:22         main.<fn>
+  
+00:00 +0 -7: BDD-04 y BDD-12: el historial incluye archivados y se filtra
+00:00 +0 -8: BDD-04 y BDD-12: el historial incluye archivados y se filtra [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/movimientos_viewmodel.dart 27:28  MovimientosViewModel.cargar
+  test/viewmodels/movimientos_viewmodel_test.dart 20:14          main.abrir
+  test/viewmodels/movimientos_viewmodel_test.dart 144:24         main.<fn>
+  
+00:00 +0 -8: si falla la recarga se informa que el movimiento quedó guardado
+00:00 +0 -9: si falla la recarga se informa que el movimiento quedó guardado [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/movimientos_viewmodel.dart 27:28  MovimientosViewModel.cargar
+  test/viewmodels/movimientos_viewmodel_test.dart 20:14          main.abrir
+  test/viewmodels/movimientos_viewmodel_test.dart 165:24         main.<fn>
+  
+00:00 +0 -9: el historial se puede abrir con el inventario vacío
+00:00 +0 -10: el historial se puede abrir con el inventario vacío [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/movimientos_viewmodel.dart 27:28  MovimientosViewModel.cargar
+  test/viewmodels/movimientos_viewmodel_test.dart 20:14          main.abrir
+  test/viewmodels/movimientos_viewmodel_test.dart 181:22         main.<fn>
+  
+00:00 +0 -10: productoSeleccionado devuelve el activo elegido
+00:00 +0 -11: productoSeleccionado devuelve el activo elegido [E]
+  UnimplementedError
+  package:stockeasy/viewmodels/movimientos_viewmodel.dart 27:28  MovimientosViewModel.cargar
+  test/viewmodels/movimientos_viewmodel_test.dart 20:14          main.abrir
+  test/viewmodels/movimientos_viewmodel_test.dart 190:22         main.<fn>
+  
+00:00 +0 -11: Some tests failed.
+
+Failing tests:
+  test/viewmodels/movimientos_viewmodel_test.dart: BDD-04 y BDD-12: el historial incluye archivados y se filtra
+  test/viewmodels/movimientos_viewmodel_test.dart: BDD-09: una entrada válida suma y aparece en el historial
+  test/viewmodels/movimientos_viewmodel_test.dart: BDD-10: una salida por todo el stock deja cero
+  test/viewmodels/movimientos_viewmodel_test.dart: BDD-11 y RNF-03: una salida excesiva indica stock insuficiente
+  ... and 7 more

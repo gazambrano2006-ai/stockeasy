@@ -1,0 +1,58 @@
+StockEasy | 6 de diciembre de 2026 | Linux | Git 2.56.1
+Base del proyecto b3903bb. Dos repositorios temporales y datos ficticios.
+
+1. Intento de invocar un evento personalizado en un repositorio de prueba
+$ git -c core.hooksPath=hookdir hook run probar-hooks
+error: unknown hook event 'probar-hooks';
+use --allow-unknown-hook-name to allow non-native hook names
+
+2. Prueba sin los dos hooks. Se esperaba que no se pudiera guardar .env.
+$ sh tool/probar_hooks.sh
+OK 1. Permite guardar .env.example.
+ERROR: Se aceptó .env
+
+3. Prueba con pre-commit y sin pre-push. Se esperaba el bloqueo de main.
+$ sh tool/probar_hooks.sh
+OK 1. Permite guardar .env.example.
+OK 2. Bloquea .env incluso con git add -f.
+OK 3. Bloquea datos locales/.env.local incluso con git add -f.
+OK 4. Bloquea datos locales/.ENV.production incluso con git add -f.
+OK 5. Permite enviar a feat/prueba.
+ERROR: Se aceptó un envío a main
+
+4. Resultado con los dos hooks en los repositorios temporales
+$ sh tool/probar_hooks.sh
+OK 1. Permite guardar .env.example.
+OK 2. Bloquea .env incluso con git add -f.
+OK 3. Bloquea datos locales/.env.local incluso con git add -f.
+OK 4. Bloquea datos locales/.ENV.production incluso con git add -f.
+OK 5. Permite enviar a feat/prueba.
+OK 6. Bloquea el envío desde trabajo a main.
+OK 7. Bloquea todo el envío si una de las ramas es main.
+7 de 7 pruebas superadas.
+
+5. Dos copias limpias con core.autocrlf=true en Linux
+Se resumen los espacios en la salida de git ls-files --eol y se muestra CR como ^M.
+
+Con git apply --index
+i/lf w/crlf attr/text eol=lf .githooks/pre-commit
+i/lf w/crlf attr/text eol=lf .githooks/pre-push
+i/lf w/crlf attr/text eol=lf tool/probar_hooks.sh
+tool/probar_hooks.sh: 3: set: Illegal option -^M
+
+Con git -c core.autocrlf=input apply --index
+i/lf w/lf attr/text eol=lf .githooks/pre-commit
+i/lf w/lf attr/text eol=lf .githooks/pre-push
+i/lf w/lf attr/text eol=lf tool/probar_hooks.sh
+$ git -c 'alias.probar-hooks=!sh tool/probar_hooks.sh' probar-hooks --activar
+OK 1. Permite guardar .env.example.
+OK 2. Bloquea .env incluso con git add -f.
+OK 3. Bloquea datos locales/.env.local incluso con git add -f.
+OK 4. Bloquea datos locales/.ENV.production incluso con git add -f.
+OK 5. Permite enviar a feat/prueba.
+OK 6. Bloquea el envío desde trabajo a main.
+OK 7. Bloquea todo el envío si una de las ramas es main.
+7 de 7 pruebas superadas.
+Hooks activos en StockEasy.
+
+6. Gabriel Zambrano verificó los hooks en Windows. Las siete pruebas pasaron y ambos hooks quedaron activos.

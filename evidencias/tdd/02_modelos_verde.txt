@@ -1,0 +1,2 @@
+$ flutter test test/models test/utils   # fase verde
+00:00 +22: All tests passed!
