@@ -30,6 +30,7 @@ class StockEasyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF00695C)),
         cardTheme: const CardThemeData(margin: EdgeInsets.zero),
+        appBarTheme: const AppBarTheme(centerTitle: false),
       ),
       home: InventarioView(
         viewModel: inventario,

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../models/movimiento.dart';
 import '../models/producto.dart';
 import '../utils/formato.dart';
 import '../viewmodels/inventario_viewmodel.dart';
 import '../widgets/alerta_stock.dart';
 import '../widgets/importe_usd.dart';
+import 'movimientos_view.dart';
 import 'producto_form_view.dart';
 
 /// Pantalla inicial: inventario activo, búsqueda, filtro, alertas y total.
@@ -54,6 +56,7 @@ class _InventarioViewState extends State<InventarioView> {
   }
 
   Future<void> _abrirFormulario([Producto? producto]) async {
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
     final guardado = await Navigator.push<bool>(
       context,
       MaterialPageRoute(
@@ -64,6 +67,23 @@ class _InventarioViewState extends State<InventarioView> {
     if (guardado != true || !mounted) return;
     await vm.cargar();
     if (mounted) _avisar('Producto guardado.');
+  }
+
+  Future<void> _abrirMovimientos({
+    Producto? producto,
+    TipoMovimiento tipo = TipoMovimiento.entrada,
+  }) async {
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => MovimientosView(
+          viewModel: vm.crearMovimientos(producto: producto, tipo: tipo),
+        ),
+      ),
+    );
+    // Al volver se recargan existencias, alertas y total.
+    if (mounted) await vm.cargar();
   }
 
   Future<void> _archivar(Producto producto) async {
@@ -102,7 +122,17 @@ class _InventarioViewState extends State<InventarioView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('StockEasy · Inventario')),
+      appBar: AppBar(
+        title: const Text('StockEasy · Inventario'),
+        actions: [
+          TextButton.icon(
+            onPressed: _abrirMovimientos,
+            icon: const Icon(Icons.history),
+            label: const Text('Movimientos e historial'),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
       body: ListenableBuilder(
         listenable: vm,
         builder: (context, _) => Align(
@@ -119,7 +149,12 @@ class _InventarioViewState extends State<InventarioView> {
                   _PanelAlertas(alertas: vm.alertas),
                   const SizedBox(height: 16),
                 ],
-                _Acciones(onNuevo: _abrirFormulario),
+                _Acciones(
+                  onNuevo: _abrirFormulario,
+                  onEntrada: () => _abrirMovimientos(),
+                  onSalida: () =>
+                      _abrirMovimientos(tipo: TipoMovimiento.salida),
+                ),
                 const SizedBox(height: 16),
                 _Filtros(vm: vm, busqueda: _busqueda),
                 const SizedBox(height: 12),
@@ -165,6 +200,9 @@ class _InventarioViewState extends State<InventarioView> {
         _TarjetaProducto(
           producto: p,
           onEditar: () => _abrirFormulario(p),
+          onEntrada: () => _abrirMovimientos(producto: p),
+          onSalida: () =>
+              _abrirMovimientos(producto: p, tipo: TipoMovimiento.salida),
           onArchivar: () => _archivar(p),
         ),
         const SizedBox(height: 8),
@@ -268,9 +306,15 @@ class _PanelAlertas extends StatelessWidget {
 
 /// Acciones principales con etiquetas visibles (RNF-03).
 class _Acciones extends StatelessWidget {
-  const _Acciones({required this.onNuevo});
+  const _Acciones({
+    required this.onNuevo,
+    required this.onEntrada,
+    required this.onSalida,
+  });
 
   final VoidCallback onNuevo;
+  final VoidCallback onEntrada;
+  final VoidCallback onSalida;
 
   @override
   Widget build(BuildContext context) {
@@ -282,6 +326,16 @@ class _Acciones extends StatelessWidget {
           onPressed: onNuevo,
           icon: const Icon(Icons.add),
           label: const Text('Nuevo producto'),
+        ),
+        FilledButton.tonalIcon(
+          onPressed: onEntrada,
+          icon: const Icon(Icons.south_west),
+          label: const Text('Registrar entrada'),
+        ),
+        FilledButton.tonalIcon(
+          onPressed: onSalida,
+          icon: const Icon(Icons.north_east),
+          label: const Text('Registrar salida'),
         ),
       ],
     );
@@ -357,11 +411,15 @@ class _TarjetaProducto extends StatelessWidget {
   const _TarjetaProducto({
     required this.producto,
     required this.onEditar,
+    required this.onEntrada,
+    required this.onSalida,
     required this.onArchivar,
   });
 
   final Producto producto;
   final VoidCallback onEditar;
+  final VoidCallback onEntrada;
+  final VoidCallback onSalida;
   final VoidCallback onArchivar;
 
   @override
@@ -404,6 +462,22 @@ class _TarjetaProducto extends StatelessWidget {
             Wrap(
               spacing: 4,
               children: [
+                TextButton.icon(
+                  onPressed: onEntrada,
+                  icon: const Icon(Icons.south_west),
+                  label: Text(
+                    'Entrada',
+                    semanticsLabel: 'Registrar entrada de ${p.nombre}',
+                  ),
+                ),
+                TextButton.icon(
+                  onPressed: onSalida,
+                  icon: const Icon(Icons.north_east),
+                  label: Text(
+                    'Salida',
+                    semanticsLabel: 'Registrar salida de ${p.nombre}',
+                  ),
+                ),
                 TextButton.icon(
                   onPressed: onEditar,
                   icon: const Icon(Icons.edit_outlined),
