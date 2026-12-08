@@ -61,6 +61,13 @@ Documentar cómo usamos la inteligencia artificial durante el desarrollo de Stoc
 - **Decisión** — Comprobar el destino de cada envío. La rama local puede tener un nombre diferente de la rama remota.
 - **Verificación** — En Linux, ChatGPT probó los controles con dos repositorios temporales y datos ficticios. Los siete casos pasaron. La [guía](hooks.md) explica cómo repetirlos y la [evidencia](../evidencias/hooks_git.txt) muestra los resultados.
 
+### 7 de diciembre de 2026 — Revisión de seguridad
+
+- **Encargo** — Preparar el modelo de amenazas y revisar los controles de la rama de hooks.
+- **Trabajo de ChatGPT** — Revisó el historial hasta `02f3123`, las validaciones de registro, los permisos de MCP y CI y los 24 paquetes de pub.dev. Comparó sus hashes publicados con los de `pubspec.lock` y consultó los avisos de seguridad.
+- **Resultado** — Los hashes coincidieron y las consultas no devolvieron avisos. Gabriel verificó los siete casos de los hooks en Windows y guardó una captura de CI. La revisión de credenciales se limitó a patrones conocidos en archivos de texto.
+- **Pendiente** — Probar las transacciones, la persistencia y el aislamiento en Chrome al implementar el inventario. Ver el [modelo de amenazas](seguridad.md) y el [detalle de dependencias](../evidencias/revision_dependencias.md).
+
 ## 4. Errores detectados y correcciones
 
 ### Caso 1 — Búsqueda y filtro en BDD-18
