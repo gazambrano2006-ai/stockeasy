@@ -38,8 +38,8 @@ class Producto {
   }) {
     return Producto._(
       id: null,
-      nombre: _leerTexto(nombre, CampoProducto.nombre, 'El nombre'),
-      categoria: _leerTexto(categoria, CampoProducto.categoria, 'La categoría'),
+      nombre: _leerNombre(nombre),
+      categoria: _leerCategoria(categoria),
       costoCentavos: _leerCosto(costoUnitario),
       stockMinimo: _leerStockMinimo(stockMinimo),
       stockActual: 0,
@@ -90,13 +90,39 @@ class Producto {
   }) {
     return Producto._(
       id: id,
-      nombre: _leerTexto(nombre, CampoProducto.nombre, 'El nombre'),
-      categoria: _leerTexto(categoria, CampoProducto.categoria, 'La categoría'),
+      nombre: _leerNombre(nombre),
+      categoria: _leerCategoria(categoria),
       costoCentavos: _leerCosto(costoUnitario),
       stockMinimo: _leerStockMinimo(stockMinimo),
       stockActual: stockActual,
       archivado: archivado,
     );
+  }
+
+  /// Valida los cuatro campos del formulario de forma independiente.
+  ///
+  /// Devuelve un mensaje por cada campo inválido. Un mapa vacío significa que
+  /// [Producto.registrar] y [editar] aceptarán los mismos datos.
+  static Map<CampoProducto, String> validar({
+    required String nombre,
+    required String categoria,
+    required String costoUnitario,
+    required String stockMinimo,
+  }) {
+    final errores = <CampoProducto, String>{};
+    void probar(void Function() lectura) {
+      try {
+        lectura();
+      } on ProductoInvalido catch (e) {
+        errores[e.campo] = e.message;
+      }
+    }
+
+    probar(() => _leerNombre(nombre));
+    probar(() => _leerCategoria(categoria));
+    probar(() => _leerCosto(costoUnitario));
+    probar(() => _leerStockMinimo(stockMinimo));
+    return errores;
   }
 
   /// RN-08: alerta si un producto activo tiene stock igual o menor al mínimo.
@@ -106,11 +132,18 @@ class Producto {
   BigInt get valorCentavos =>
       BigInt.from(costoCentavos) * BigInt.from(stockActual);
 
-  static String _leerTexto(String texto, CampoProducto campo, String nombre) {
+  static String _leerNombre(String nombre) =>
+      _leerTexto(nombre, CampoProducto.nombre, 'El nombre es obligatorio.');
+
+  static String _leerCategoria(String categoria) => _leerTexto(
+    categoria,
+    CampoProducto.categoria,
+    'La categoría es obligatoria.',
+  );
+
+  static String _leerTexto(String texto, CampoProducto campo, String error) {
     final limpio = texto.trim();
-    if (limpio.isEmpty) {
-      throw ProductoInvalido(campo, '$nombre es obligatorio.', texto);
-    }
+    if (limpio.isEmpty) throw ProductoInvalido(campo, error, texto);
     return limpio;
   }
 
